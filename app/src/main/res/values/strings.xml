@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ScoutingApp</string>
+    <string name="home">Home</string>
+    <string name="objective_scouting">Objective Scouting</string>
+    <string name="match_selection">Match Selection</string>
+    <string name="subjective_scouting">Subjective Scouting</string>
+    <string name="match_notes">Match Notes</string>
+    <string name="back_button">back\n</string>
+    <string name="defended_on">Defended On</string>
+    <string name="dead_robot">Dead Robot</string>
+    <string name="game_field">Game Field</string>
+    <string name="shoot_x1">Shoot x1</string>
+    <string name="shoot_x3">Shoot x3</string>
+    <string name="shoot_x9">Shoot x9</string>
+    <string name="pass_x1">Pass x1</string>
+    <string name="pass_x3">Pass x3</string>
+    <string name="pass_x9">Pass x9</string>
+    <string name="hang_l1">Hang L1</string>
+    <string name="hang_l2">Hang L2</string>
+    <string name="hang_l3">Hang L3</string>
+    <string name="no_hang">No Hang</string>
+    <string name="autohang">Auto Hang</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="minor_pen">Minor Penalty</string>
+    <string name="major_pen">Major Penalty</string>
+    <string name="incapacitated">Incapacitated</string>
+</resources>

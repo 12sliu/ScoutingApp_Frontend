@@ -1,0 +1,213 @@
+package com.example.scoutingapp.ui.screens
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.MaterialTheme.shapes
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.scoutingapp.R
+import com.example.scoutingapp.data.SubjectiveScoutUIState
+import com.example.scoutingapp.ui.components.NextScreenButton
+import com.example.scoutingapp.ui.theme.Grey
+import com.example.scoutingapp.ui.theme.ScoutingAppTheme
+import com.example.scoutingapp.ui.theme.StarYellow
+
+/**
+ *
+ */
+@Composable
+fun SubjectiveScoutScreen(
+    state: SubjectiveScoutUIState,
+    updateState: (SubjectiveScoutUIState) -> Unit,
+    nextScreen: () -> Unit,
+    modifier: Modifier
+) {
+    val starRatings: List<Triple<String, Int, (Int) -> SubjectiveScoutUIState>> = listOf(
+        Triple("Agility", state.agility)
+        { rating -> state.copy(agility = rating) },
+        Triple("Field Awareness", state.fieldAwareness)
+        { rating -> state.copy(fieldAwareness = rating) },
+        Triple("Defense", state.defense)
+        { rating -> state.copy(defense = rating) },
+        Triple("Reliability", state.reliability)
+        { rating -> state.copy(reliability = rating) },
+    )
+    Column() {
+        Column(
+            modifier = modifier.weight(1f),
+            verticalArrangement = Arrangement.Bottom
+        ) {
+            Row() {
+                Column() {
+                    NotesTextbox(state.teamNotes, "Team Notes",
+                        {notes -> updateState(state.copy(teamNotes = notes))},)
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Column() {
+                    NotesTextbox(state.matchNotes, "Match Notes",
+                        {notes -> updateState(state.copy(matchNotes = notes))},)
+                }
+            }
+            Column() {
+                starRatings.forEach { (label, rating, updateStateFunc) ->
+                    Text(
+                        text = label,
+                        modifier = Modifier.padding(3.dp)
+                    )
+                    StarRatingBar(rating = rating) { rating -> updateState(updateStateFunc(rating)) }
+                }
+            }
+
+            Row(modifier = Modifier.fillMaxWidth(),
+            ){
+                BooleanSwitch(state.deadRobot,
+                    {value -> updateState(state.copy(deadRobot = value))}, modifier,
+                    R.string.dead_robot
+                )
+                Spacer(Modifier.width(48.dp))
+                BooleanSwitch(state.defendedOn,
+                    {value -> updateState(state.copy(defendedOn = value))}, modifier,
+                    R.string.defended_on
+                )
+            }
+        }
+        NextScreenButton (nextScreen = nextScreen)
+    }
+}
+
+@Composable
+fun NotesTextbox(
+    userNotes : String,
+    labelText : String,
+    onUserNotesChanged : (String) -> Unit,
+){
+    TextField(
+        value = userNotes,
+        singleLine = true,
+        shape = shapes.large,
+        modifier = Modifier
+            .width(170.dp)
+            .height(320.dp),
+        minLines = 5,
+        maxLines = 5,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = colorScheme.surface,
+            unfocusedContainerColor = colorScheme.surface,
+            disabledContainerColor = colorScheme.surface,
+        ),
+        onValueChange = onUserNotesChanged,
+        label = {Text(text = labelText)},
+        keyboardOptions = KeyboardOptions.Default.copy(
+            imeAction = ImeAction.Done
+        ),
+    )
+}
+
+@Composable
+fun BooleanSwitch(
+    roundUp: Boolean,
+    onRoundUpChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    @StringRes labelText: Int
+) {
+    Column() {
+        Text(
+            text = stringResource(labelText),
+            modifier = Modifier.padding(top = 3.dp)
+        )
+        Switch(
+            modifier = Modifier
+                .wrapContentWidth(Alignment.End),
+            checked = roundUp,
+            onCheckedChange = onRoundUpChanged
+        )
+    }
+}
+
+@Composable
+fun StarRatingBar(
+    maxStars: Int = 5,
+    rating: Int,
+    onRatingChanged: (Int) -> Unit
+) {
+    val density = LocalDensity.current.density // neat trick for adaptable screen sizes
+    val starSize = (16f * density).dp
+    val starSpacing = (0.5f * density).dp
+
+    Row(
+        modifier = Modifier.selectableGroup(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for (i in 1..maxStars) {
+            val isSelected = i <= rating
+            val icon = if (isSelected) Icons.Filled.Star else Icons.Default.Star
+            val iconTintColor = if (isSelected) StarYellow
+                else Grey
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTintColor,
+                modifier = Modifier
+                    .selectable(
+                        selected = isSelected,
+                        onClick = {
+                            onRatingChanged(i)
+                        }
+                    )
+                    .width(starSize)
+                    .height(starSize)
+            )
+
+            if (i < maxStars) {
+                Spacer(modifier = Modifier.width(starSpacing))
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+fun SubjectiveScoutScreenPreview() {
+    ScoutingAppTheme {
+        SubjectiveScoutScreen(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    dimensionResource(R.dimen.padding_medium)
+                ),
+            state = SubjectiveScoutUIState(
+            ),
+            updateState = {},
+            nextScreen = {}
+        )
+    }
+}
