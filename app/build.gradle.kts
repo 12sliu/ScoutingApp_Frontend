@@ -53,6 +53,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:<version>")
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.navigation.testing)
 
     testImplementation(libs.junit)
 
