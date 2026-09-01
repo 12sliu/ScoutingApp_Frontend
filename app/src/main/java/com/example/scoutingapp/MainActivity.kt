@@ -22,6 +22,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -89,6 +91,10 @@ fun ScoutingApp(
         val objectiveScoutViewModel : ObjectiveScoutViewModel = viewModel()
         val objectiveUiState by objectiveScoutViewModel.uiState.collectAsState()
 
+        var lastCollectionMode by rememberSaveable {
+            mutableStateOf<ScoutingScreen?>(null)
+        }
+
         NavHost(
             navController = navController,
             startDestination = ScoutingScreen.HOME.name,
@@ -104,8 +110,14 @@ fun ScoutingApp(
                         .padding(
                             dimensionResource(R.dimen.padding_medium)
                         ),
-                    onGoToObjective = {navController.navigate(ScoutingScreen.OBJECTIVE.name)},
-                    onGoToSubjective = {navController.navigate(ScoutingScreen.SUBJECTIVE.name)},
+                    onGoToObjective = {
+                        navController.navigate(ScoutingScreen.OBJECTIVE.name)
+                        lastCollectionMode = ScoutingScreen.OBJECTIVE
+                    },
+                    onGoToSubjective = {
+                        navController.navigate(ScoutingScreen.SUBJECTIVE.name)
+                        lastCollectionMode = ScoutingScreen.SUBJECTIVE
+                   },
                 )
             }
             composable(route = ScoutingScreen.SUBJECTIVE.name) {
@@ -128,8 +140,17 @@ fun ScoutingApp(
                         .padding(dimensionResource(R.dimen.padding_medium)),
                 )
             }
-
-
+            composable(route = ScoutingScreen.QR_GENERATION.name) {
+                GenerateQRScreen(
+                    collectionmode = lastCollectionMode,
+                    state = objectiveUiState,
+                    viewModel = objectiveScoutViewModel,
+                    nextScreen = {navController.navigate(ScoutingScreen.HOME.name)},
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(dimensionResource(R.dimen.padding_medium)),
+                )
+            }
         }
     }
 }
@@ -140,7 +161,9 @@ enum class ScoutingScreen(
     HOME(R.string.home),
     MATCH_SELECTION(R.string.match_selection),
     SUBJECTIVE(R.string.subjective_scouting),
-    OBJECTIVE(R.string.objective_scouting)
+    OBJECTIVE(R.string.objective_scouting),
+    QR_GENERATION(R.string.qr_generation)
+
 }
 
 //                    modifier = modifier,
