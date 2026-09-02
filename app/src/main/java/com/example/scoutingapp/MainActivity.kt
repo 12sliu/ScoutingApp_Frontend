@@ -37,6 +37,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.scoutingapp.data.SubjectiveScoutUIState
+import com.example.scoutingapp.ui.screens.GenerateQRScreen
 import com.example.scoutingapp.ui.screens.HomeScreen
 import com.example.scoutingapp.ui.screens.ObjectiveScoutScreen
 import com.example.scoutingapp.ui.screens.SubjectiveScoutScreen
@@ -91,7 +92,7 @@ fun ScoutingApp(
         val objectiveScoutViewModel : ObjectiveScoutViewModel = viewModel()
         val objectiveUiState by objectiveScoutViewModel.uiState.collectAsState()
 
-        var lastCollectionMode by rememberSaveable {
+        val lastCollectionMode by rememberSaveable {
             mutableStateOf<ScoutingScreen?>(null)
         }
 
