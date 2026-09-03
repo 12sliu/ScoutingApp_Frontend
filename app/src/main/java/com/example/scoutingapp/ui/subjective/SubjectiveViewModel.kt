@@ -20,8 +20,4 @@ class SubjectiveViewModel : ViewModel(), IScoutViewModel<SubjectiveCollectionDat
     override fun generateQrString(): String {
         return "son"
     }
-
-    fun updateState(newState: SubjectiveCollectionData) {
-        _uiState.value = newState
-    }
 }

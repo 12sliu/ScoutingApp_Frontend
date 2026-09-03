@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
+import com.example.scoutingapp.ui.misc_screens.MatchContextScreen
 import com.example.scoutingapp.ui.objective.ObjectiveScoutScreen
 import com.example.scoutingapp.ui.subjective.SubjectiveScoutScreen
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
@@ -23,12 +24,17 @@ fun ObjectiveRoute(
         state = objectiveUiState,
         nextScreen = {
             onNavigateToQr()
-            viewModel.generateQr()
+            viewModel.generateQrString()
         },
         modifier = Modifier
             .fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium)),
     )
+}
+
+@Composable
+fun MatchContextRoute() {
+    throw NotImplementedError()
 }
 
 @Composable
@@ -42,10 +48,10 @@ fun SubjectiveRoute(
         state = subjectiveUiState,
         nextScreen = {
             onNavigateToQr()
-            viewModel.generateQr()
+            viewModel.generateQrString()
          },
         modifier = Modifier
             .fillMaxSize()
-            .padding(dimensionResource(R.dimen.padding_medium)),
+            .padding(dimensionResource(R.dimen.padding_medium))
     )
 }
