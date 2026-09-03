@@ -4,7 +4,8 @@
     <string name="objective_scouting">Objective Scouting</string>
     <string name="match_selection">Match Selection</string>
     <string name="subjective_scouting">Subjective Scouting</string>
-    <string name="qr_generation">QR Generation</string>
+    <string name="subjective_qr">Subjective QR Generation</string>
+    <string name="objective_qr">Objective QR Generation</string>
     <string name="match_notes">Match Notes</string>
     <string name="back_button">back\n</string>
     <string name="defended_on">Defended On</string>

@@ -3,7 +3,7 @@ package com.example.scoutingapp.data
 /**
  * Data class that represents the current UI state for subjective scouting screen.
  */
-data class SubjectiveScoutUIState(
+data class SubjectiveCollectionData(
     val teamNotes: String = "",
     val matchNotes: String = "",
     val agility: Int = 0,

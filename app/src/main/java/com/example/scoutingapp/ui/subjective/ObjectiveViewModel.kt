@@ -1,21 +1,18 @@
-package com.example.scoutingapp.ui.viewModels
+package com.example.scoutingapp.ui.subjective
 
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
-import com.example.scoutingapp.R
-import com.example.scoutingapp.data.ObjectiveScoutUIState
-import com.example.scoutingapp.data.SubjectiveScoutUIState
+import com.example.scoutingapp.data.ObjectiveCollectionData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class ObjectiveScoutViewModel : ViewModel() {
+class ObjectiveViewModel : ViewModel() {
     /**
      * State for this match
      */
-    private val _uiState = MutableStateFlow(ObjectiveScoutUIState())
-    val uiState: StateFlow<ObjectiveScoutUIState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(ObjectiveCollectionData())
+    val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
 
     fun onShoot(amount: Int) {
         _uiState.update { currentState ->

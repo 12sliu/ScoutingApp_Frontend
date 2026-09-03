@@ -13,7 +13,7 @@ import com.example.scoutingapp.ui.components.NextScreenButton
 
 @Composable
 fun GenerateQRScreen(
-    collectionResult : CollectionResult,
+    qrString : String,
     nextScreen : () -> Unit,
     modifier: Modifier,
 ) {

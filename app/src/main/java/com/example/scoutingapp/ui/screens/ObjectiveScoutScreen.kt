@@ -1,10 +1,7 @@
 package com.example.scoutingapp.ui.screens
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.content.MediaType.Companion.Text
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,22 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.AbsoluteCutCornerShape
-import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Black
 import androidx.compose.ui.graphics.Color.Companion.Green
@@ -39,8 +27,6 @@ import androidx.compose.ui.graphics.Color.Companion.Magenta
 import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.graphics.Color.Companion.Yellow
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -51,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.scoutingapp.InfoBar
 import com.example.scoutingapp.R
-import com.example.scoutingapp.data.ObjectiveScoutUIState
+import com.example.scoutingapp.data.ObjectiveCollectionData
 import com.example.scoutingapp.ui.components.NextScreenButton
 import com.example.scoutingapp.ui.theme.DarkOrange
 import com.example.scoutingapp.ui.theme.Grey
@@ -63,18 +49,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.scoutingapp.ui.viewModels.ObjectiveScoutViewModel
+import com.example.scoutingapp.ui.subjective.ObjectiveViewModel
 
 /**
  *
  */
 @Composable
 fun ObjectiveScoutScreen(
-    state: ObjectiveScoutUIState,
-    viewModel : ObjectiveScoutViewModel = viewModel(),
+    state: ObjectiveCollectionData,
+    viewModel : ObjectiveViewModel = viewModel(),
     nextScreen: () -> Unit,
     modifier: Modifier
 ) {
@@ -315,7 +299,7 @@ fun ObjectiveScoutScreenPreview() {
                 .padding(
                     dimensionResource(R.dimen.padding_medium)
                 ),
-            state = ObjectiveScoutUIState(
+            state = ObjectiveCollectionData(
             ),
             nextScreen = {}
         )
