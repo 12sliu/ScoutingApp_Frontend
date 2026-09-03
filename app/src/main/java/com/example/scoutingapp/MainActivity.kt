@@ -27,10 +27,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.scoutingapp.ui.screens.GenerateQRScreen
-import com.example.scoutingapp.ui.screens.HomeScreen
+import com.example.scoutingapp.ui.qr.GenerateQRScreen
+import com.example.scoutingapp.ui.qr.HomeScreen
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
-import com.example.scoutingapp.ui.subjective.ObjectiveViewModel
+import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
 
 class MainActivity : ComponentActivity() {
@@ -118,15 +118,6 @@ fun ScoutingApp(
                     onNavigateToQr = {navController.navigate(ScoutingScreen.HOME.name)}
                 )
             }
-            composable(route = ScoutingScreen.QR_GENERATION.name) {
-                GenerateQRScreen(
-                    qrString = "", // TODO: add
-                    nextScreen = {navController.navigate(ScoutingScreen.HOME.name)},
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(dimensionResource(R.dimen.padding_medium)),
-                )
-            }
             composable("subjective_collection") { entry ->
                 val graphEntry = remember(entry) {
                     navController.getBackStackEntry("subjective_graph")
@@ -134,14 +125,6 @@ fun ScoutingApp(
 
                 val viewModel: SubjectiveViewModel = viewModel(
                     viewModelStoreOwner = graphEntry
-                )
-
-                SubjectiveRoute(
-                    viewModel = viewModel,
-                    onGenerateQr = {
-                        viewModel.generateQr()
-                        navController.navigate("subjective_qr")
-                    }
                 )
             }
 

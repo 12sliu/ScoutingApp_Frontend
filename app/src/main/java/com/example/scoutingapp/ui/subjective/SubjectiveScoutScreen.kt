@@ -1,4 +1,4 @@
-package com.example.scoutingapp.ui.screens
+package com.example.scoutingapp.ui.subjective
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement

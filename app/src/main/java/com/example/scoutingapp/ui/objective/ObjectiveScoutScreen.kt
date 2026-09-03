@@ -1,4 +1,4 @@
-package com.example.scoutingapp.ui.screens
+package com.example.scoutingapp.ui.objective
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -50,7 +50,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.scoutingapp.ui.subjective.ObjectiveViewModel
 
 /**
  *

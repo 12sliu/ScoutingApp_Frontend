@@ -1,4 +1,4 @@
-package com.example.scoutingapp.ui.screens//package com.example.scoutingapp.ui.screens
+package com.example.scoutingapp.ui.qr//package com.example.scoutingapp.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,7 +8,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import com.example.scoutingapp.R
-import com.example.scoutingapp.data.CollectionResult
 import com.example.scoutingapp.ui.components.NextScreenButton
 
 @Composable

@@ -1,18 +1,25 @@
-package com.example.scoutingapp.ui.subjective
+package com.example.scoutingapp.ui.objective
 
 import androidx.lifecycle.ViewModel
 import com.example.scoutingapp.data.ObjectiveCollectionData
+import com.example.scoutingapp.ui.IScoutViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class ObjectiveViewModel : ViewModel() {
+class ObjectiveViewModel : ViewModel(), IScoutViewModel<ObjectiveCollectionData> {
     /**
      * State for this match
      */
     private val _uiState = MutableStateFlow(ObjectiveCollectionData())
-    val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
+    override val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
+    val _qrString = MutableStateFlow(String())
+    override val qrString: StateFlow<String> = _qrString.asStateFlow()
+
+    override fun generateQrString(): String {
+        return "son"
+    }
 
     fun onShoot(amount: Int) {
         _uiState.update { currentState ->
