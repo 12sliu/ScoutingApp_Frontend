@@ -16,7 +16,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
@@ -33,9 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.scoutingapp.R
-import com.example.scoutingapp.data.SubjectiveScoutUIState
+import com.example.scoutingapp.data.SubjectiveCollectionData
 import com.example.scoutingapp.ui.components.NextScreenButton
 import com.example.scoutingapp.ui.theme.Grey
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
@@ -46,12 +44,12 @@ import com.example.scoutingapp.ui.theme.StarYellow
  */
 @Composable
 fun SubjectiveScoutScreen(
-    state: SubjectiveScoutUIState,
-    updateState: (SubjectiveScoutUIState) -> Unit,
+    state: SubjectiveCollectionData,
+    updateState: (SubjectiveCollectionData) -> Unit,
     nextScreen: () -> Unit,
     modifier: Modifier
 ) {
-    val starRatings: List<Triple<String, Int, (Int) -> SubjectiveScoutUIState>> = listOf(
+    val starRatings: List<Triple<String, Int, (Int) -> SubjectiveCollectionData>> = listOf(
         Triple("Agility", state.agility)
         { rating -> state.copy(agility = rating) },
         Triple("Field Awareness", state.fieldAwareness)
@@ -204,7 +202,7 @@ fun SubjectiveScoutScreenPreview() {
                 .padding(
                     dimensionResource(R.dimen.padding_medium)
                 ),
-            state = SubjectiveScoutUIState(
+            state = SubjectiveCollectionData(
             ),
             updateState = {},
             nextScreen = {}
