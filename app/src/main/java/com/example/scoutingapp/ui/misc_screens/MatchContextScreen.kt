@@ -1,4 +1,4 @@
-package com.example.scoutingapp.ui.qr
+package com.example.scoutingapp.ui.misc_screens
 
 import androidx.compose.runtime.Composable
 

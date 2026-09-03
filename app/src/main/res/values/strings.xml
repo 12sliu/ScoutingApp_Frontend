@@ -27,5 +27,7 @@
     <string name="minor_pen">Minor Penalty</string>
     <string name="major_pen">Major Penalty</string>
     <string name="incapacitated">Incapacitated</string>
+    <string name="subjective_graph">Subjective Graph</string>
+    <string name="objective_graph">Objective Graph</string>
 
 </resources>

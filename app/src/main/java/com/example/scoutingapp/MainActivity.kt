@@ -21,14 +21,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.scoutingapp.ui.qr.GenerateQRScreen
-import com.example.scoutingapp.ui.qr.HomeScreen
+import androidx.navigation.navigation
+import com.example.scoutingapp.ui.misc_screens.GenerateQRScreen
+import com.example.scoutingapp.ui.misc_screens.HomeScreen
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
@@ -72,13 +74,7 @@ fun ScoutingApp(
                 InfoBar()
             }
         }
-    ) {
-            innerPadding ->
-
-//        val lastCollectionMode by rememberSaveable {
-//            mutableStateOf<ScoutingScreen?>(null)
-//        }
-
+    ) { innerPadding ->
         NavHost(
             navController = navController,
             startDestination = ScoutingScreen.HOME.name,
@@ -102,55 +98,88 @@ fun ScoutingApp(
                    },
                 )
             }
-            composable(route = ScoutingScreen.SUBJECTIVE_COLLECT.name) {
-                val subjectiveScoutViewModel : SubjectiveViewModel = viewModel()
+            navigation(
+                startDestination = ScoutingScreen.OBJECTIVE_COLLECT.name,
+                route = ScoutingScreen.OBJECTIVE_GRAPH.name
+            ) {
+                composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) { entry ->
+                    val graphEntry = remember(entry) {
+                        navController.getBackStackEntry(ScoutingScreen.OBJECTIVE_GRAPH.name)
+                    }
+                    val subjectiveScoutViewModel : SubjectiveViewModel = viewModel(
+                        viewModelStoreOwner = graphEntry
+                    )
 
-                SubjectiveRoute(
-                    viewModel = subjectiveScoutViewModel,
-                    onNavigateToQr = {navController.navigate(ScoutingScreen.HOME.name)}
-                )
-
-            }
-            composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) {
-                val objectiveScoutViewModel : ObjectiveViewModel = viewModel()
-                SubjectiveRoute(
-                    viewModel = objectiveScoutViewModel,
-                    onNavigateToQr = {navController.navigate(ScoutingScreen.HOME.name)}
-                )
-            }
-            composable("subjective_collection") { entry ->
-                val graphEntry = remember(entry) {
-                    navController.getBackStackEntry("subjective_graph")
+                    val objectiveScoutViewModel : ObjectiveViewModel = viewModel()
+                    ObjectiveRoute(
+                        viewModel = objectiveScoutViewModel,
+                        onNavigateToQr = {navController.navigate(ScoutingScreen.OBJECTIVE_QR.name)}
+                    )
                 }
+                composable(route = ScoutingScreen.OBJECTIVE_QR.name) { backStackEntry ->
+                    val graphEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(ScoutingScreen.OBJECTIVE_GRAPH.name)
+                    }
 
-                val viewModel: SubjectiveViewModel = viewModel(
-                    viewModelStoreOwner = graphEntry
-                )
-            }
+                    val viewModel: SubjectiveViewModel = viewModel(
+                        viewModelStoreOwner = graphEntry
+                    )
+                    val qrString by viewModel.qrString.collectAsStateWithLifecycle()
 
-            composable(route = ScoutingScreen.SUBJECTIVE_QR.name) { entry ->
-                val graphEntry = remember(entry) {
-                    navController.getBackStackEntry("subjective_graph")
+                    GenerateQRScreen(
+                        qrString = qrString,
+                        nextScreen = {
+                            navController.popBackStack(
+                                route = ScoutingScreen.HOME.name,
+                                inclusive = true
+                            )
+                        },
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(dimensionResource(R.dimen.padding_medium)),
+                    )
                 }
+            }
+            navigation(
+                startDestination = ScoutingScreen.SUBJECTIVE_COLLECT.name,
+                route = ScoutingScreen.SUBJECTIVE_GRAPH.name
+            ) {
+                composable(route = ScoutingScreen.SUBJECTIVE_COLLECT.name) { entry ->
+                    val graphEntry = remember(entry) {
+                        navController.getBackStackEntry(ScoutingScreen.SUBJECTIVE_GRAPH.name)
+                    }
+                    val subjectiveScoutViewModel: SubjectiveViewModel = viewModel(
+                        viewModelStoreOwner = graphEntry
+                    )
 
-                val viewModel: SubjectiveViewModel = viewModel(
-                    viewModelStoreOwner = graphEntry
-                )
+                    SubjectiveRoute(
+                        viewModel = subjectiveScoutViewModel,
+                        onNavigateToQr = { navController.navigate(ScoutingScreen.HOME.name) }
+                    )
+                }
+                composable(route = ScoutingScreen.SUBJECTIVE_QR.name) { backStackEntry ->
+                    val graphEntry = remember(backStackEntry) {
+                        navController.getBackStackEntry(ScoutingScreen.SUBJECTIVE_GRAPH.name)
+                    }
 
-                val qrString by viewModel.qrString.collectAsStateWithLifecycle()
+                    val viewModel: SubjectiveViewModel = viewModel(
+                        viewModelStoreOwner = graphEntry
+                    )
+                    val qrString by viewModel.qrString.collectAsStateWithLifecycle()
 
-                GenerateQRScreen(
-                    qrString = qrString,
-                    nextScreen = {
-                        navController.popBackStack(
-                            route = ScoutingScreen.HOME.name,
-                            inclusive = true
-                        )
-                    },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(dimensionResource(R.dimen.padding_medium)),
-                )
+                    GenerateQRScreen(
+                        qrString = qrString,
+                        nextScreen = {
+                            navController.popBackStack(
+                                route = ScoutingScreen.HOME.name,
+                                inclusive = true
+                            )
+                        },
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(dimensionResource(R.dimen.padding_medium)),
+                    )
+                }
             }
         }
     }
@@ -161,6 +190,8 @@ enum class ScoutingScreen(
 ) {
     HOME(R.string.home),
     MATCH_SELECTION(R.string.match_selection),
+    SUBJECTIVE_GRAPH(R.string.subjective_graph),
+    OBJECTIVE_GRAPH(R.string.objective_graph),
     SUBJECTIVE_COLLECT(R.string.subjective_scouting),
     OBJECTIVE_COLLECT(R.string.objective_scouting),
     SUBJECTIVE_QR(R.string.subjective_qr),

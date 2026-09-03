@@ -1,4 +1,4 @@
-package com.example.scoutingapp.ui.qr//package com.example.scoutingapp.ui.screens
+package com.example.scoutingapp.ui.misc_screens//package com.example.scoutingapp.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
