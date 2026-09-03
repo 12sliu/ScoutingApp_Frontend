@@ -7,9 +7,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
-import com.example.scoutingapp.ui.screens.ObjectiveScoutScreen
-import com.example.scoutingapp.ui.screens.SubjectiveScoutScreen
-import com.example.scoutingapp.ui.subjective.ObjectiveViewModel
+import com.example.scoutingapp.ui.objective.ObjectiveScoutScreen
+import com.example.scoutingapp.ui.subjective.SubjectiveScoutScreen
+import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
 
 @Composable
