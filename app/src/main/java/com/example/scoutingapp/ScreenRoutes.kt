@@ -46,6 +46,7 @@ fun SubjectiveRoute(
 
     SubjectiveScoutScreen(
         state = subjectiveUiState,
+        updateState = { viewModel.updateState(it) },
         nextScreen = {
             onNavigateToQr()
             viewModel.generateQrString()

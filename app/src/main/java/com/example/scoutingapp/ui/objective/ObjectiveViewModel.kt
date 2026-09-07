@@ -39,7 +39,7 @@ class ObjectiveViewModel : ViewModel(), IScoutViewModel<ObjectiveCollectionData>
         }
     }
 
-    fun  onIncapacitated(elapsed : Int){
+    fun onIncapacitated(elapsed : Int){
         val isIncap = uiState.value.isIncapacitated
         val incapTime = uiState.value.incapacitatedTime
         _uiState.update { currentState ->

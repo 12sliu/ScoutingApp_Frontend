@@ -79,7 +79,6 @@ fun ScoutingApp(
             startDestination = ScoutingScreen.HOME.name,
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
         ) {
             composable(route = ScoutingScreen.HOME.name) {
@@ -90,10 +89,10 @@ fun ScoutingApp(
                             dimensionResource(R.dimen.padding_medium)
                         ),
                     onGoToObjective = {
-                        navController.navigate(ScoutingScreen.OBJECTIVE_COLLECT.name)
+                        navController.navigate(ScoutingScreen.OBJECTIVE_GRAPH.name)
                     },
                     onGoToSubjective = {
-                        navController.navigate(ScoutingScreen.SUBJECTIVE_COLLECT.name)
+                        navController.navigate(ScoutingScreen.SUBJECTIVE_GRAPH.name)
                    },
                 )
             }
@@ -107,24 +106,9 @@ fun ScoutingApp(
                         viewModel = objectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                ObjectiveQrRoute(objectiveViewModel.generateQrString())
+                                QrRoute(objectiveViewModel.generateQrString())
                             )
                         }
-                    )
-                }
-                composable<ObjectiveQrRoute> { backStackEntry ->
-                    val route = backStackEntry.toRoute<ObjectiveQrRoute>()
-                    GenerateQRScreen(
-                        qrString = route.qr,
-                        nextScreen = {
-                            navController.popBackStack(
-                                route = ScoutingScreen.HOME.name,
-                                inclusive = true
-                            )
-                        },
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(dimensionResource(R.dimen.padding_medium)),
                     )
                 }
             }
@@ -138,27 +122,27 @@ fun ScoutingApp(
                         viewModel = subjectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                ObjectiveQrRoute(subjectiveViewModel.generateQrString())
+                                QrRoute(subjectiveViewModel.generateQrString())
                             )
                         }
                     )
                 }
-                composable<SubjectiveQrRoute> { backStackEntry ->
-                    val route = backStackEntry.toRoute<SubjectiveQrRoute>()
-                    GenerateQRScreen(
-                        qrString = route.qr,
-                        nextScreen = {
-                            navController.popBackStack(
-                                route = ScoutingScreen.HOME.name,
-                                inclusive = true
-                            )
-                        },
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(dimensionResource(R.dimen.padding_medium)),
-                    )
-                }
             }
+//            composable<QrRoute> { backStackEntry ->
+//                val route = backStackEntry.toRoute<QrRoute>()
+//                GenerateQRScreen(
+//                    qrString = route.qr,
+//                    nextScreen = {
+//                        navController.popBackStack(
+//                            route = ScoutingScreen.HOME.name,
+//                            inclusive = false
+//                        )
+//                    },
+//                    modifier = Modifier
+//                        .fillMaxSize()
+//                        .padding(dimensionResource(R.dimen.padding_medium)),
+//                )
+//            }
         }
     }
 }
@@ -171,9 +155,7 @@ enum class ScoutingScreen(
     SUBJECTIVE_GRAPH(R.string.subjective_graph),
     OBJECTIVE_GRAPH(R.string.objective_graph),
     SUBJECTIVE_COLLECT(R.string.subjective_scouting),
-    OBJECTIVE_COLLECT(R.string.objective_scouting),
-    SUBJECTIVE_QR(R.string.subjective_qr),
-    OBJECTIVE_QR(R.string.objective_scouting)
+    OBJECTIVE_COLLECT(R.string.objective_scouting)
 }
 
 //                    modifier = modifier,

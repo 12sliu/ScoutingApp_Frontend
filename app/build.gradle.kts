@@ -54,6 +54,10 @@ dependencies {
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.navigation.testing)
+    implementation("com.github.sumimakito:AwesomeQRCode:1.2.0"){
+//        exclude(group: 'com.waynejo', module: 'androidndkgif') // exclude jcenter module
+        exclude(group = "com.waynejo", module = "androidndkgif")
+    }
 
     testImplementation(libs.junit)
 
