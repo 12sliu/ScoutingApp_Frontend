@@ -18,9 +18,6 @@ object NormalQRCompressor : IQRCompressor {
         when (result) {
             is CollectionResult.Objective -> {
                 qrString += "O$sectionSeparator"
-
-
-                qrString += result.
             }
             is CollectionResult.Subjective -> {
                 qrString += "S|$sectionSeparator"
