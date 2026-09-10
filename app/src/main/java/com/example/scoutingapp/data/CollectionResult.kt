@@ -1,13 +1,14 @@
 package com.example.scoutingapp.data
 
 sealed interface CollectionResult {
+    val context : MatchContextData
     data class Objective(
-        val context: MatchContextData,
+        override val context: MatchContextData,
         val data: ObjectiveCollectionData
     ) : CollectionResult
 
     data class Subjective(
-        val context: MatchContextData,
+        override val context: MatchContextData,
         val data: SubjectiveCollectionData
     ) : CollectionResult
 }

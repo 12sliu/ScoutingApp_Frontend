@@ -12,6 +12,11 @@
       "name": "matchNumber",
       "marker": "M",
       "type": "integer"
+    },
+    {
+      "name": "scoutName",
+      "marker": "U",
+      "type": "integer"
     }
   ],
   "objective_fields": [

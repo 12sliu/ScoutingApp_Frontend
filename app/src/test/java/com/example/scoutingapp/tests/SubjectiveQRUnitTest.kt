@@ -1,7 +1,6 @@
 package com.example.scoutingapp.tests
 
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
-import org.junit.Assert
 import org.junit.Test
 
 /**
@@ -9,7 +8,7 @@ import org.junit.Test
  *
  * See [testing documentation](http://d.android.com/tools/testing).
  */
-class SubjectiveUnitTest {
+class SubjectiveQRUnitTest {
     private val subjectiveViewModel = ObjectiveViewModel()
 
     @Test

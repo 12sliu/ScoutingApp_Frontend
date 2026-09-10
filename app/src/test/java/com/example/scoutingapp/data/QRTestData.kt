@@ -1,5 +1,10 @@
 package com.example.scoutingapp.data
 
+val matchTestData : MatchContextData = MatchContextData(
+    matchNumber  = 10,
+    scoutName = "Steve Liu",
+    teamNumber = 1234
+)
 val objectiveTestData : ObjectiveCollectionData = ObjectiveCollectionData(
      shotBalls = 0,
      passedBalls = 0,
