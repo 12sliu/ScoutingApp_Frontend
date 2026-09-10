@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    kotlin("plugin.serialization") version "2.4.20"
 }
 
 android {
@@ -54,6 +55,7 @@ dependencies {
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.navigation.testing)
+
     implementation("com.github.sumimakito:AwesomeQRCode:1.2.0"){
 //        exclude(group: 'com.waynejo', module: 'androidndkgif') // exclude jcenter module
         exclude(group = "com.waynejo", module = "androidndkgif")

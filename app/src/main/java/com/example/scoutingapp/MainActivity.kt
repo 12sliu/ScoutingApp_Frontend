@@ -1,6 +1,7 @@
 package com.example.scoutingapp
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -28,6 +29,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.example.scoutingapp.data.MatchContextData
 import com.example.scoutingapp.ui.misc_screens.GenerateQRScreen
 import com.example.scoutingapp.ui.misc_screens.HomeScreen
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
@@ -66,7 +68,6 @@ fun ScoutingApp(
 ) {
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
-
     Scaffold(
         topBar = {
             if (currentRoute != ScoutingScreen.HOME.name){
@@ -100,6 +101,17 @@ fun ScoutingApp(
                 startDestination = ScoutingScreen.OBJECTIVE_COLLECT.name,
                 route = ScoutingScreen.OBJECTIVE_GRAPH.name
             ) {
+//                composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) {
+//                    val objectiveViewModel : ObjectiveViewModel = viewModel()
+//                    ObjectiveRoute(
+//                        viewModel = objectiveViewModel,
+//                        onNavigateToQr = {
+//                            navController.navigate(
+//                                QrRoute(objectiveViewModel.generateQrString())
+//                            )
+//                        }
+//                    )
+//                }
                 composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) {
                     val objectiveViewModel : ObjectiveViewModel = viewModel()
                     ObjectiveRoute(
@@ -128,21 +140,22 @@ fun ScoutingApp(
                     )
                 }
             }
-//            composable<QrRoute> { backStackEntry ->
-//                val route = backStackEntry.toRoute<QrRoute>()
-//                GenerateQRScreen(
-//                    qrString = route.qr,
-//                    nextScreen = {
-//                        navController.popBackStack(
-//                            route = ScoutingScreen.HOME.name,
-//                            inclusive = false
-//                        )
-//                    },
-//                    modifier = Modifier
-//                        .fillMaxSize()
-//                        .padding(dimensionResource(R.dimen.padding_medium)),
-//                )
-//            }
+            composable<QrRoute> { backStackEntry ->
+                val route = backStackEntry.toRoute<QrRoute>()
+                GenerateQRScreen(
+                    qrString = route.qr,
+                    nextScreen = {
+                        navController.popBackStack(
+                            route = ScoutingScreen.HOME.name,
+                            inclusive = false
+                        )
+                    },
+                    matchContext = MatchContextData(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(dimensionResource(R.dimen.padding_medium)),
+                )
+            }
         }
     }
 }

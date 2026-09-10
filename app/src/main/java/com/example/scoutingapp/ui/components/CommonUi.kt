@@ -9,9 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun NextScreenButton(nextScreen : () -> Unit) {
+fun NextScreenButton(nextScreen : () -> Unit, modifier: Modifier = Modifier) {
     Button(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         onClick = nextScreen
     ) {
         Text(

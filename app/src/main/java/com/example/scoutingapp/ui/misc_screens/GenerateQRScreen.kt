@@ -38,18 +38,21 @@ fun GenerateQRScreen(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
             dimensionResource(id = R.dimen.padding_medium)
         )
     ) {
 //        Text(
-//
+//            text = "Match: ${matchContext.matchNumber}"
 //        )
-
+//        Text(
+//            text = "Scout: ${matchContext.scoutName}"
+//        )
         DisplayQR(qrString)
-
-        NextScreenButton(nextScreen = nextScreen)
+        NextScreenButton(
+            nextScreen = nextScreen,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
@@ -60,7 +63,7 @@ fun DisplayQR(qrString : String){
     var mutableState: ImageBitmap? by remember { mutableStateOf(null) }
     //Customizing the QR
     renderOption.content = qrString
-    renderOption.size = 800
+    renderOption.size = 1060
     renderOption.borderWidth = 20
     renderOption.clearBorder = false
     renderOption.patternScale = 1F
@@ -84,18 +87,22 @@ fun DisplayQR(qrString : String){
     mutableState?.let { Image(it, "") }
 }
 
-//@Preview
-//@Composable
-//fun QRScreenPreview() {
-//    ScoutingAppTheme {
-//        GenerateQRScreen(
-//            qrString = "",
-//            nextScreen = {},
-//            modifier = Modifier
-//                .fillMaxSize()
-//                .padding(
-//                    dimensionResource(R.dimen.padding_medium)
-//                )
-//        )
-//    }
-//}
+@Preview
+@Composable
+fun QRScreenPreview() {
+    ScoutingAppTheme {
+        GenerateQRScreen(
+            qrString = "",
+            matchContext = MatchContextData(
+                0,
+                ""
+            ),
+            nextScreen = {},
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    dimensionResource(R.dimen.padding_medium)
+                )
+        )
+    }
+}
