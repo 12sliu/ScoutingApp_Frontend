@@ -5,12 +5,14 @@
   "generic_fields": [
     {
       "name": "teamNumber",
+      "marker": 'T',
       "type": "integer",
       "min": 0,
       "max": 5
     },
     {
       "name": "matchNumber",
+      "marker": 'M',
       "type": "integer",
       "min": 0,
       "max": 4
@@ -20,39 +22,46 @@
     {
       "name": "shotBalls",
       "type": "integer",
+      "marker": 'S',
       "min": 0,
       "max": -1
     },
     {
       "name": "passedBalls",
+      "marker": 'P',
       "type": "integer",
       "min": 0,
       "max": -1
     },
     {
       "name": "minorPens",
+      "marker": 'I',
       "type": "integer",
       "min": 0,
       "max": -1
     },
     {
       "name": "majorPens",
+      "marker": 'A',
       "type": "integer",
       "min": 0,
       "max": -1
     },
     {
       "name": "endHang",
+      "marker": 'E',
       "type": "integer",
       "min": 0,
       "max": 3
     },
     {
       "name": "autoHang",
+      "marker": 'H',
       "type": "boolean"
     },
     {
       "name": "incapacitatedTime",
+      "marker": 'C',
       "type": "integer",
       "min": 0,
       "max": 300
@@ -61,46 +70,52 @@
   "subjective_fields": [
     {
       "name": "teamNotes",
+      "marker": 'N',
       "type": "string",
       "min": 0,
       "max": 400
     },
     {
       "name": "matchNotes",
+      "marker": 'O',
       "type": "string",
       "min": 0,
       "max": 400
     },
     {
       "name": "agility",
+      "marker": 'G',
       "type": "integer",
       "min": 1,
       "max": 5
     },
     {
       "name": "fieldAwareness",
+      "marker": 'L',
       "type": "integer",
       "min": 1,
       "max": 5
     },
     {
       "name": "defense",
+      "marker": 'F',
       "type": "integer",
-      "min": 1,
-      "max": 5
     },
     {
       "name": "reliability",
+      "marker": 'R',
       "type": "integer",
       "min": 1,
       "max": 5
     },
     {
       "name": "deadRobot",
+      "marker": 'D',
       "type": "boolean"
     },
     {
       "name": "defendedOn",
+      "marker": 'Z',
       "type": "boolean"
     }
   ]

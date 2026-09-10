@@ -2,7 +2,7 @@ package com.example.scoutingapp.export
 
 import com.example.scoutingapp.data.CollectionResult
 
-class QRCompressor {
+class HuffmanQRCompressor {
     companion object {
         fun compress(
             result: CollectionResult,
