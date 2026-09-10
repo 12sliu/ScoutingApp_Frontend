@@ -1,23 +1,31 @@
 package com.example.scoutingapp.export
 
 import com.example.scoutingapp.data.CollectionResult
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
-object NormalQRCompressor {
-    fun compress(
+object NormalQRCompressor : IQRCompressor {
+    override fun compress(
         result: CollectionResult,
-        schema : HashMap<String, HashMap<String, Any>>
+        schema : QrSchema
     ): String {
 
-        var qrString = "N|"
+        val fieldSeparator : String = schema.fieldSeparator
+        val sectionSeparator : String = schema.sectionSeparator
+
+        var qrString = "${schema.version}" + fieldSeparator + "N" + fieldSeparator
         when (result) {
             is CollectionResult.Objective -> {
-                qrString += "O|"
+                qrString += "O$sectionSeparator"
+
+
+                qrString += result.
             }
             is CollectionResult.Subjective -> {
-                qrString += "S|"
+                qrString += "S|$sectionSeparator"
             }
         }
-
         return qrString
     }
 }

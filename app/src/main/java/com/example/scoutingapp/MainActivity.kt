@@ -1,5 +1,6 @@
 package com.example.scoutingapp
 
+import android.app.Application
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -30,12 +31,14 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import com.example.scoutingapp.data.MatchContextData
+import com.example.scoutingapp.export.QrSchemaLoader
 import com.example.scoutingapp.ui.misc_screens.GenerateQRScreen
 import com.example.scoutingapp.ui.misc_screens.HomeScreen
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
 
+val i = Application()
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +71,8 @@ fun ScoutingApp(
 ) {
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
+    val qrSchema = QrSchemaLoader.load()
+
     Scaffold(
         topBar = {
             if (currentRoute != ScoutingScreen.HOME.name){
@@ -118,7 +123,7 @@ fun ScoutingApp(
                         viewModel = objectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                QrRoute(objectiveViewModel.generateQrString())
+                                QrRoute(objectiveViewModel.generateQrString(qrSchema))
                             )
                         }
                     )
@@ -134,7 +139,7 @@ fun ScoutingApp(
                         viewModel = subjectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                QrRoute(subjectiveViewModel.generateQrString())
+                                QrRoute(subjectiveViewModel.generateQrString(qrSchema))
                             )
                         }
                     )
