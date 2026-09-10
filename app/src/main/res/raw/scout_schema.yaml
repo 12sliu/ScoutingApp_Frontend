@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "fieldSeparator": "|",
+  "sectionSeparator": "/",
+  "generic_fields": [
+    {
+      "name": "teamNumber",
+      "type": "integer",
+      "min": 0,
+      "max": 5
+    },
+    {
+      "name": "matchNumber",
+      "type": "integer",
+      "min": 0,
+      "max": 4
+    }
+  ],
+  "objective_fields": [
+    {
+      "name": "shotBalls",
+      "type": "integer",
+      "min": 0,
+      "max": -1
+    },
+    {
+      "name": "passedBalls",
+      "type": "integer",
+      "min": 0,
+      "max": -1
+    },
+    {
+      "name": "minorPens",
+      "type": "integer",
+      "min": 0,
+      "max": -1
+    },
+    {
+      "name": "majorPens",
+      "type": "integer",
+      "min": 0,
+      "max": -1
+    },
+    {
+      "name": "endHang",
+      "type": "integer",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "autoHang",
+      "type": "boolean"
+    },
+    {
+      "name": "incapacitatedTime",
+      "type": "integer",
+      "min": 0,
+      "max": 300
+    }
+  ],
+  "subjective_fields": [
+    {
+      "name": "teamNotes",
+      "type": "string",
+      "min": 0,
+      "max": 400
+    },
+    {
+      "name": "matchNotes",
+      "type": "string",
+      "min": 0,
+      "max": 400
+    },
+    {
+      "name": "agility",
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "fieldAwareness",
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "defense",
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "reliability",
+      "type": "integer",
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "deadRobot",
+      "type": "boolean"
+    },
+    {
+      "name": "defendedOn",
+      "type": "boolean"
+    }
+  ]
+}
