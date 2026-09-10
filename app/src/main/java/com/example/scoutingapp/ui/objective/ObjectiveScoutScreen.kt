@@ -263,8 +263,8 @@ fun formatTime(seconds: Int): String {
 @Composable
 fun TimerWidget(
     isRunning: Boolean = false,
-    onTick: (Int) -> Unit = {},
-    content: @Composable (String, Int) -> Unit
+    onTick: (Float) -> Unit = {},
+    content: @Composable (String, Float) -> Unit
 ) {
     var elapsedTime by remember { mutableStateOf(0) }
     val isRunningState by rememberUpdatedState(isRunning)  // stays current inside coroutine
@@ -272,19 +272,19 @@ fun TimerWidget(
 
     LaunchedEffect(Unit) {
         val startTime = System.currentTimeMillis()
-        var elapsed = 0L
+        var elapsed = 0f
         while (true) {
             if (isRunningState) {
                 val elapsedTime = System.currentTimeMillis() - startTime - elapsed
                 formattedTime = formatTime(elapsedTime.toInt() / 1000)
-                onTick((elapsedTime / 1000).toInt())
+                onTick((elapsedTime / 1000))
             } else {
                 elapsed += 1000
             }
             delay(1000)
         }
     }
-    content(formattedTime, elapsedTime)
+    content(formattedTime, (elapsedTime / 1000).toFloat())
 }
 
 @Preview
