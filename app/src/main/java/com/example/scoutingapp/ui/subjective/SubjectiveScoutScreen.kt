@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -34,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.scoutingapp.R
 import com.example.scoutingapp.data.SubjectiveCollectionData
+import com.example.scoutingapp.export.QRConstraints
 import com.example.scoutingapp.ui.components.NextScreenButton
 import com.example.scoutingapp.ui.theme.Grey
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
@@ -67,12 +69,18 @@ fun SubjectiveScoutScreen(
             Row() {
                 Column() {
                     NotesTextbox(state.teamNotes, "Team Notes",
-                        {notes -> updateState(state.copy(teamNotes = notes))},)
+                        {notes ->
+                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH) {
+                                updateState(state.copy(teamNotes = notes))
+                            }},)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Column() {
                     NotesTextbox(state.matchNotes, "Match Notes",
-                        {notes -> updateState(state.copy(matchNotes = notes))},)
+                        {notes ->
+                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH) {
+                                updateState(state.copy(matchNotes = notes))
+                            }},)
                 }
             }
             Column() {
@@ -108,7 +116,7 @@ fun NotesTextbox(
     labelText : String,
     onUserNotesChanged : (String) -> Unit,
 ){
-    TextField(
+    OutlinedTextField(
         value = userNotes,
         singleLine = true,
         shape = shapes.large,
