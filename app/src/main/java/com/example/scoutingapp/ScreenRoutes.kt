@@ -18,10 +18,8 @@ fun ObjectiveRoute(
     viewModel: ObjectiveViewModel,
     onNavigateToQr: () -> Unit
 ){
-    val objectiveUiState by viewModel.uiState.collectAsState()
-
     ObjectiveScoutScreen(
-        state = objectiveUiState,
+        viewModel = viewModel,
         nextScreen = {
             onNavigateToQr()
         },
@@ -41,11 +39,8 @@ fun SubjectiveRoute(
     viewModel: SubjectiveViewModel,
     onNavigateToQr: () -> Unit
 ){
-    val subjectiveUiState by viewModel.uiState.collectAsState()
-
     SubjectiveScoutScreen(
-        state = subjectiveUiState,
-        updateState = { viewModel.updateState(it) },
+        viewModel = viewModel,
         nextScreen = {
             onNavigateToQr()
          },
