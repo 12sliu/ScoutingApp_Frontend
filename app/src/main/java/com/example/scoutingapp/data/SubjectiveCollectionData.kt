@@ -2,6 +2,8 @@ package com.example.scoutingapp.data
 
 /**
  * Data class that represents the current UI state for subjective scouting screen.
+ *
+ * test
  */
 data class SubjectiveCollectionData(
     val teamNotes: String = "",

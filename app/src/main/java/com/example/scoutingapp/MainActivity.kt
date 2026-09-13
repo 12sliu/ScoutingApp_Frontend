@@ -164,9 +164,10 @@ fun ScoutingApp(
                         )
                     },
                     matchContext = MatchContextData(),
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(dimensionResource(R.dimen.padding_medium)),
+                    modifier = Modifier.fillMaxSize()
+                        .padding(
+                            dimensionResource(R.dimen.padding_medium)
+                        ),
                 )
             }
         }
