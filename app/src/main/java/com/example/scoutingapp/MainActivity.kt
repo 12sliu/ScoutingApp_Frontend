@@ -19,6 +19,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -42,7 +43,6 @@ import com.example.scoutingapp.ui.theme.ScoutingAppTheme
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
 
-val i = Application()
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,8 +75,12 @@ fun ScoutingApp(
 ) {
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
-    val qrSchema = QrSchemaLoader.load()
-    val compressor : IQRCompressor = NormalQRCompressor(qrSchema)
+    val qrSchema = remember {
+        QrSchemaLoader.load()
+    }
+    val compressor: IQRCompressor = remember(qrSchema) {
+        NormalQRCompressor(qrSchema)
+    }
 
     Scaffold(
         topBar = {

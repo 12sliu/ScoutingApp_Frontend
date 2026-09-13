@@ -26,7 +26,7 @@ object QrSchemaLoader {
             // awful - this is a Java method so you need to get the java class
             // better than using android resources as hard to test
             QrSchemaLoader::class.java
-                .getResourceAsStream("/qr_schema.json")
+                .getResourceAsStream("/scout_schema.json")
         ).bufferedReader().use { it.readText() }
         return Json.decodeFromString<QrSchema>(text)
     }

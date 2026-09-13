@@ -24,7 +24,6 @@ fun ObjectiveRoute(
         state = objectiveUiState,
         nextScreen = {
             onNavigateToQr()
-            viewModel.generateQrString()
         },
         modifier = Modifier
             .fillMaxSize()
@@ -49,7 +48,6 @@ fun SubjectiveRoute(
         updateState = { viewModel.updateState(it) },
         nextScreen = {
             onNavigateToQr()
-            viewModel.generateQrString()
          },
         modifier = Modifier
             .fillMaxSize()

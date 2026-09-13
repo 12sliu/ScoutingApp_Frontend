@@ -20,8 +20,8 @@ data class QrSchema(
     val subjectiveFields: List<QrField>
 ) {
     init {
-        require(fieldSeparator.length == 0)
-        require(sectionSeparator.length == 0)
+        require(fieldSeparator.length == 1)
+        require(sectionSeparator.length == 1)
     }
 }
 
