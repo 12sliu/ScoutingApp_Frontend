@@ -11,8 +11,7 @@ import kotlinx.serialization.json.JsonObject
 // For if I need a fake compressor to test QR
 interface IQRCompressor {
     fun compress(
-        result: CollectionResult,
-        schema : QrSchema
+        result: CollectionResult
     ): String
 }
 

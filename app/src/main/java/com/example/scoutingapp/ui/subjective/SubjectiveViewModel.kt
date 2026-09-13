@@ -16,19 +16,7 @@ class SubjectiveViewModel : ViewModel() {
      */
     private val _uiState = MutableStateFlow(SubjectiveCollectionData())
     val uiState: StateFlow<SubjectiveCollectionData> = _uiState.asStateFlow()
-    val _qrString = MutableStateFlow(String())
-    val qrString: StateFlow<String> = _qrString.asStateFlow()
 
-    fun generateQrString(
-        compressor : IQRCompressor,
-        matchContext : MatchContextData,
-        schema: QrSchema,
-        subjectiveState : SubjectiveCollectionData
-    ): String {
-        return compressor.compress(
-            result = CollectionResult.Subjective( matchContext, subjectiveState),
-            schema = schema)
-    }
     fun updateState(newState: SubjectiveCollectionData) {
         _uiState.value = newState
     }

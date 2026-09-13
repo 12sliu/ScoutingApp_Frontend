@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -30,7 +31,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.example.scoutingapp.data.CollectionResult
 import com.example.scoutingapp.data.MatchContextData
+import com.example.scoutingapp.export.IQRCompressor
+import com.example.scoutingapp.export.NormalQRCompressor
 import com.example.scoutingapp.export.QrSchemaLoader
 import com.example.scoutingapp.ui.misc_screens.GenerateQRScreen
 import com.example.scoutingapp.ui.misc_screens.HomeScreen
@@ -72,6 +76,7 @@ fun ScoutingApp(
     val currentBackStack by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStack?.destination?.route
     val qrSchema = QrSchemaLoader.load()
+    val compressor : IQRCompressor = NormalQRCompressor(qrSchema)
 
     Scaffold(
         topBar = {
@@ -106,24 +111,20 @@ fun ScoutingApp(
                 startDestination = ScoutingScreen.OBJECTIVE_COLLECT.name,
                 route = ScoutingScreen.OBJECTIVE_GRAPH.name
             ) {
-//                composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) {
-//                    val objectiveViewModel : ObjectiveViewModel = viewModel()
-//                    ObjectiveRoute(
-//                        viewModel = objectiveViewModel,
-//                        onNavigateToQr = {
-//                            navController.navigate(
-//                                QrRoute(objectiveViewModel.generateQrString())
-//                            )
-//                        }
-//                    )
-//                }
                 composable(route = ScoutingScreen.OBJECTIVE_COLLECT.name) {
                     val objectiveViewModel : ObjectiveViewModel = viewModel()
+                    val objectiveState by objectiveViewModel.uiState.collectAsStateWithLifecycle()
+
+                    // TODO: replace matchcontext
                     ObjectiveRoute(
                         viewModel = objectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                QrRoute(objectiveViewModel.generateQrString(qrSchema))
+                                QrRoute(
+                                    compressor.compress(
+                                        result = CollectionResult.Objective(MatchContextData(), objectiveState)
+                                    )
+                                )
                             )
                         }
                     )
@@ -135,11 +136,14 @@ fun ScoutingApp(
             ) {
                 composable(route = ScoutingScreen.SUBJECTIVE_COLLECT.name) { entry ->
                     val subjectiveViewModel : SubjectiveViewModel = viewModel()
+                    val subjectiveState by subjectiveViewModel.uiState.collectAsStateWithLifecycle()
                     SubjectiveRoute(
                         viewModel = subjectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                QrRoute(subjectiveViewModel.generateQrString(qrSchema))
+                                QrRoute(compressor.compress(
+                                    result = CollectionResult.Subjective(MatchContextData(), subjectiveState)
+                                ))
                             )
                         }
                     )

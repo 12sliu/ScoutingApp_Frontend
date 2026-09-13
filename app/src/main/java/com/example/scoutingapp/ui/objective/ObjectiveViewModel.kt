@@ -17,19 +17,6 @@ class ObjectiveViewModel : ViewModel(){
      */
     private val _uiState = MutableStateFlow(ObjectiveCollectionData())
     val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
-    val _qrString = MutableStateFlow(String())
-    val qrString: StateFlow<String> = _qrString.asStateFlow()
-
-    fun generateQrString(
-        compressor : IQRCompressor,
-        matchContext : MatchContextData,
-        schema: QrSchema,
-        objectiveState : ObjectiveCollectionData
-    ): String {
-        return compressor.compress(
-            result = CollectionResult.Objective( matchContext, objectiveState),
-            schema = schema)
-    }
 
     fun onShoot(amount: Int) {
         _uiState.update { currentState ->
