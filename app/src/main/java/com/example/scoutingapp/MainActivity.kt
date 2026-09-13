@@ -84,10 +84,7 @@ fun ScoutingApp(
     ) {
             innerPadding ->
         val subjectiveScoutViewModel : SubjectiveScoutViewModel = viewModel()
-        val subjectiveUiState by subjectiveScoutViewModel.uiState.collectAsState()
-
         val objectiveScoutViewModel : ObjectiveScoutViewModel = viewModel()
-        val objectiveUiState by objectiveScoutViewModel.uiState.collectAsState()
 
         NavHost(
             navController = navController,
@@ -110,8 +107,7 @@ fun ScoutingApp(
             }
             composable(route = ScoutingScreen.SUBJECTIVE.name) {
                 SubjectiveScoutScreen(
-                    state = subjectiveUiState,
-                    updateState = { subjectiveScoutViewModel.updateState(it) },
+                    viewModel = subjectiveScoutViewModel,
                     nextScreen = {navController.navigate(ScoutingScreen.HOME.name)},
                     modifier = Modifier
                         .fillMaxSize()
@@ -120,7 +116,6 @@ fun ScoutingApp(
             }
             composable(route = ScoutingScreen.OBJECTIVE.name) {
                 ObjectiveScoutScreen(
-                    state = objectiveUiState,
                     viewModel = objectiveScoutViewModel,
                     nextScreen = {navController.navigate(ScoutingScreen.HOME.name)},
                     modifier = Modifier

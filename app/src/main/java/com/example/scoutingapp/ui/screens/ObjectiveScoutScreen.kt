@@ -65,6 +65,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.scoutingapp.ui.viewModels.ObjectiveScoutViewModel
 
@@ -73,11 +74,11 @@ import com.example.scoutingapp.ui.viewModels.ObjectiveScoutViewModel
  */
 @Composable
 fun ObjectiveScoutScreen(
-    state: ObjectiveScoutUIState,
     viewModel : ObjectiveScoutViewModel = viewModel(),
     nextScreen: () -> Unit,
     modifier: Modifier
 ) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     val Shooting : List<Pair<String, () -> Unit>> = listOf(
         Pair(stringResource(R.string.shoot_x1), {viewModel.onShoot(1)}),
@@ -315,8 +316,6 @@ fun ObjectiveScoutScreenPreview() {
                 .padding(
                     dimensionResource(R.dimen.padding_medium)
                 ),
-            state = ObjectiveScoutUIState(
-            ),
             nextScreen = {}
         )
     }

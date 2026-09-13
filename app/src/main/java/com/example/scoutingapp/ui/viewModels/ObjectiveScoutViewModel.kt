@@ -25,7 +25,7 @@ class ObjectiveScoutViewModel : ViewModel() {
 
     fun onPass(amount: Int) {
         _uiState.update { currentState ->
-            currentState.copy(shotBalls = uiState.value.passedBalls + amount)
+            currentState.copy(passedBalls = uiState.value.passedBalls + amount)
         }
     }
 
@@ -55,8 +55,10 @@ class ObjectiveScoutViewModel : ViewModel() {
 
     fun onPenalty(minorPen : Int, majorPen : Int){
         _uiState.update { currentState ->
-            currentState.copy(minorPens = uiState.value.minorPens + minorPen,
-                majorPens = uiState.value.minorPens + majorPen)
+            currentState.copy(
+                minorPens = uiState.value.minorPens + minorPen,
+                majorPens = uiState.value.majorPens + majorPen
+            )
         }
     }
 }

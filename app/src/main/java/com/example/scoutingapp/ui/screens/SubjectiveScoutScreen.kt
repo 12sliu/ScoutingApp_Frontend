@@ -25,32 +25,46 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.scoutingapp.R
 import com.example.scoutingapp.data.SubjectiveScoutUIState
 import com.example.scoutingapp.ui.components.NextScreenButton
 import com.example.scoutingapp.ui.theme.Grey
 import com.example.scoutingapp.ui.theme.ScoutingAppTheme
 import com.example.scoutingapp.ui.theme.StarYellow
+import com.example.scoutingapp.ui.viewModels.ObjectiveScoutViewModel
+import com.example.scoutingapp.ui.viewModels.SubjectiveScoutViewModel
 
 /**
  *
  */
 @Composable
 fun SubjectiveScoutScreen(
-    state: SubjectiveScoutUIState,
-    updateState: (SubjectiveScoutUIState) -> Unit,
+    viewModel : SubjectiveScoutViewModel = viewModel(),
     nextScreen: () -> Unit,
     modifier: Modifier
 ) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val updateState: (SubjectiveScoutUIState) -> Unit = {
+        viewModel.updateState(it)
+    }
+
     val starRatings: List<Triple<String, Int, (Int) -> SubjectiveScoutUIState>> = listOf(
         Triple("Agility", state.agility)
         { rating -> state.copy(agility = rating) },
@@ -83,7 +97,7 @@ fun SubjectiveScoutScreen(
                         text = label,
                         modifier = Modifier.padding(3.dp)
                     )
-                    StarRatingBar(rating = rating) { rating -> updateState(updateStateFunc(rating)) }
+                    StarRatingBar(rating = rating, contentDesc = label) { rating -> updateState(updateStateFunc(rating)) }
                 }
             }
 
@@ -116,7 +130,8 @@ fun NotesTextbox(
         shape = shapes.large,
         modifier = Modifier
             .width(170.dp)
-            .height(320.dp),
+            .height(320.dp)
+            .semantics {contentDescription = labelText},
         minLines = 5,
         maxLines = 5,
         colors = TextFieldDefaults.colors(
@@ -157,6 +172,7 @@ fun BooleanSwitch(
 fun StarRatingBar(
     maxStars: Int = 5,
     rating: Int,
+    contentDesc: String,
     onRatingChanged: (Int) -> Unit
 ) {
     val density = LocalDensity.current.density // neat trick for adaptable screen sizes
@@ -185,6 +201,8 @@ fun StarRatingBar(
                     )
                     .width(starSize)
                     .height(starSize)
+                    .testTag("$contentDesc Star $i")
+                    .semantics{contentDescription = if (isSelected) "filled" else "empty"}
             )
 
             if (i < maxStars) {
@@ -204,9 +222,6 @@ fun SubjectiveScoutScreenPreview() {
                 .padding(
                     dimensionResource(R.dimen.padding_medium)
                 ),
-            state = SubjectiveScoutUIState(
-            ),
-            updateState = {},
             nextScreen = {}
         )
     }
