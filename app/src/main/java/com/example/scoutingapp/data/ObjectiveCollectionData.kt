@@ -12,4 +12,4 @@ data class ObjectiveCollectionData(
     val autoHang : Boolean = false,
     val incapacitatedTime : Float = 0f,
     val isIncapacitated : Boolean = false
-)
+) : ICollectionData

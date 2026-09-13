@@ -1,24 +1,34 @@
 package com.example.scoutingapp.ui.objective
 
 import androidx.lifecycle.ViewModel
+import com.example.scoutingapp.data.CollectionResult
+import com.example.scoutingapp.data.MatchContextData
 import com.example.scoutingapp.data.ObjectiveCollectionData
-import com.example.scoutingapp.ui.IScoutViewModel
+import com.example.scoutingapp.export.IQRCompressor
+import com.example.scoutingapp.export.QrSchema
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class ObjectiveViewModel : ViewModel(), IScoutViewModel<ObjectiveCollectionData> {
+class ObjectiveViewModel : ViewModel(){
     /**
      * State for this match
      */
     private val _uiState = MutableStateFlow(ObjectiveCollectionData())
-    override val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
+    val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
     val _qrString = MutableStateFlow(String())
-    override val qrString: StateFlow<String> = _qrString.asStateFlow()
+    val qrString: StateFlow<String> = _qrString.asStateFlow()
 
-    override fun generateQrString(): String {
-        return "son"
+    fun generateQrString(
+        compressor : IQRCompressor,
+        matchContext : MatchContextData,
+        schema: QrSchema,
+        objectiveState : ObjectiveCollectionData
+    ): String {
+        return compressor.compress(
+            result = CollectionResult.Objective( matchContext, objectiveState),
+            schema = schema)
     }
 
     fun onShoot(amount: Int) {

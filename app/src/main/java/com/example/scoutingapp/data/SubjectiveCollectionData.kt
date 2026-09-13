@@ -12,4 +12,4 @@ data class SubjectiveCollectionData(
     val reliability: Int = 0,
     val deadRobot: Boolean = false,
     val defendedOn: Boolean = false,
-)
+) : ICollectionData
