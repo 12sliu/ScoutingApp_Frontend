@@ -1,100 +1,110 @@
 {
-  "version": 1,
+  "schema": 4,
   "field_separator": "|",
   "section_separator": "/",
   "generic_fields": [
     {
+      "name": "schemaVersion",
+      "marker": "A",
+      "type": "integer"
+    },
+    {
       "name": "teamNumber",
-      "marker": "T",
+      "marker": "B",
       "type": "integer"
     },
     {
       "name": "matchNumber",
-      "marker": "M",
+      "marker": "C",
       "type": "integer"
     },
     {
       "name": "scoutName",
-      "marker": "U",
+      "marker": "D",
       "type": "integer"
+    },
+    {
+      "name": "compressionType",
+      "marker": "E",
+      "type": "string"
     }
   ],
   "objective_fields": [
     {
       "name": "shotBalls",
       "type": "integer",
-      "marker": "S"
+      "marker": "Q"
     },
     {
       "name": "passedBalls",
-      "marker": "P",
+      "marker": "W",
       "type": "integer"
     },
     {
       "name": "minorPens",
-      "marker": "I",
-      "type": "integer"
-    },
-    {
-      "name": "majorPens",
-      "marker": "A",
-      "type": "integer"
-    },
-    {
-      "name": "endHang",
       "marker": "E",
       "type": "integer"
     },
     {
+      "name": "majorPens",
+      "marker": "R",
+      "type": "integer"
+    },
+    {
+      "name": "endHang",
+      "marker": "T",
+      "type": "integer"
+    },
+    {
       "name": "autoHang",
-      "marker": "H",
+      "marker": "Y",
       "type": "boolean"
     },
     {
       "name": "incapacitatedTime",
-      "marker": "C",
+      "marker": "U",
       "type": "integer"
     }
   ],
   "subjective_fields": [
     {
       "name": "teamNotes",
-      "marker": "N",
+      "marker": "M",
       "type": "string"
     },
     {
       "name": "matchNotes",
-      "marker": "O",
+      "marker": "N",
       "type": "string"
     },
     {
       "name": "agility",
-      "marker": "G",
+      "marker": "B",
       "type": "integer"
     },
     {
       "name": "fieldAwareness",
-      "marker": "L",
+      "marker": "V",
       "type": "integer"
     },
     {
       "name": "defense",
-      "marker": "F",
+      "marker": "C",
       "type": "integer"
     },
     {
       "name": "reliability",
-      "marker": "R",
+      "marker": "X",
       "type": "integer"
     },
     {
       "name": "deadRobot",
-      "marker": "D",
+      "marker": "Z",
       "type": "boolean"
     },
     {
       "name": "defendedOn",
-      "marker": "Z",
+      "marker": "L",
       "type": "boolean"
     }
   ]

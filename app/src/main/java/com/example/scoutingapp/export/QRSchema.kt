@@ -10,6 +10,8 @@ data class QrSchema(
     // json can have different name to kotlin
     @SerialName("field_separator")
     val fieldSeparator: String,
+    @SerialName("schema_ver")
+    val schemaVersion: String,
     @SerialName("section_separator")
     val sectionSeparator: String,
     @SerialName("generic_fields")

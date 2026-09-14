@@ -123,6 +123,10 @@ fun ScoutingApp(
                     ObjectiveRoute(
                         viewModel = objectiveViewModel,
                         onNavigateToQr = {
+                            val k = compressor.compress(
+                                result = CollectionResult.Objective(MatchContextData(), objectiveState)
+                            )
+                            Log.d("test", k)
                             navController.navigate(
                                 QrRoute(
                                     compressor.compress(
