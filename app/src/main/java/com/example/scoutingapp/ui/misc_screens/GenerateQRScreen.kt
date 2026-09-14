@@ -63,7 +63,7 @@ fun DisplayQR(qrString : String){
     var mutableState: ImageBitmap? by remember { mutableStateOf(null) }
     //Customizing the QR
     renderOption.content = qrString
-    renderOption.size = 1060
+    renderOption.size = 1060 // fills the width of screen
     renderOption.borderWidth = 20
     renderOption.clearBorder = false
     renderOption.patternScale = 1F
@@ -72,7 +72,7 @@ fun DisplayQR(qrString : String){
     color.dark = 0xFF000000.toInt() //For non-blank spaces
     color.background = 0xFFFFFFFF.toInt()
     renderOption.color = color
-    // Render the QR
+    // Render the QR as a side effect of composable
     LaunchedEffect(true) {
         AwesomeQrRenderer.renderAsync(renderOption, { result ->
             if (result.bitmap != null) {

@@ -6,12 +6,12 @@ val matchTestData : MatchContextData = MatchContextData(
     teamNumber = 1234
 )
 val objectiveTestData : ObjectiveCollectionData = ObjectiveCollectionData(
-     shotBalls = 0,
-     passedBalls = 0,
-     minorPens = 0,
-     majorPens = 0,
-     endHang = 0,
-     autoHang = false,
+     shotBalls = 2,
+     passedBalls = 30,
+     minorPens = 3,
+     majorPens = 4,
+     endHang = 1,
+     autoHang = true,
      incapacitatedTime = 0f,
      isIncapacitated = false
 )

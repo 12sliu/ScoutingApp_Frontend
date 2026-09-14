@@ -20,6 +20,8 @@ class NormalObjectiveQRUnitTest {
 
     @Test
     fun testQR(){
+        val schemaVersion = 4;
+
         val result : CollectionResult = CollectionResult.Objective(
             MatchContextData(
                  matchNumber = matchTestData.matchNumber,
@@ -39,7 +41,19 @@ class NormalObjectiveQRUnitTest {
         )
         val compressor = NormalQRCompressor(QrSchemaLoader.load())
         assertEquals(
-            "test",
+                "A${schemaVersion}"
+                + "B${matchTestData.teamNumber}"
+                + "C${matchTestData.matchNumber}"
+                + "D${matchTestData.scoutName}"
+                + "EN"
+                + "/"
+                + "Q${objectiveTestData.shotBalls}|"
+                + "W${objectiveTestData.passedBalls}|"
+                + "E${objectiveTestData.minorPens}|"
+                + "R${objectiveTestData.majorPens}|"
+                + "T${objectiveTestData.endHang}|"
+                + "Y${objectiveTestData.autoHang}|"
+                + "U${objectiveTestData.incapacitatedTime}|",
             compressor.compress(
                 result = result
             )
