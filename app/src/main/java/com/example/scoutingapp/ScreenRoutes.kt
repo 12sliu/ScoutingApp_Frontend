@@ -13,6 +13,11 @@ import com.example.scoutingapp.ui.subjective.SubjectiveScoutScreen
 import com.example.scoutingapp.ui.objective.ObjectiveViewModel
 import com.example.scoutingapp.ui.subjective.SubjectiveViewModel
 
+/**
+ * Route for defining more complicated dependencies to pass into composables
+ * Not needed for now as viewModels contain all needed functionality and don't expose
+ * additional functions.
+ */
 @Composable
 fun ObjectiveRoute(
     viewModel: ObjectiveViewModel,

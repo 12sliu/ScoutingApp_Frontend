@@ -22,6 +22,8 @@ data class QrSchema(
     val subjectiveFields: List<QrField>
 ) {
     init {
+        // validating separators to make sure they aren't empty
+        // otherwise schema explodes
         require(fieldSeparator.length == 1)
         require(sectionSeparator.length == 1)
     }

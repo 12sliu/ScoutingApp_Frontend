@@ -79,10 +79,14 @@ fun SubjectiveScoutScreen(
             verticalArrangement = Arrangement.Bottom
         ) {
             Row() {
+                // Only allow text to be edited if new notes aren't longer than max_comment
+                // Also bans field separator and section separator used in schema from being used
+                // Otherwise QR would break
                 Column() {
                     NotesTextbox(state.teamNotes, "Team Notes",
                         {notes ->
-                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH) {
+                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH &&
+                                !notes.contains("|") && !notes.contains("/")) {
                                 updateState(state.copy(teamNotes = notes))
                             }},)
                 }
@@ -90,7 +94,8 @@ fun SubjectiveScoutScreen(
                 Column() {
                     NotesTextbox(state.matchNotes, "Match Notes",
                         {notes ->
-                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH) {
+                            if (notes.length <= QRConstraints.MAX_COMMENT_LENGTH &&
+                                !notes.contains("|") && !notes.contains("/")) {
                                 updateState(state.copy(matchNotes = notes))
                             }},)
                 }

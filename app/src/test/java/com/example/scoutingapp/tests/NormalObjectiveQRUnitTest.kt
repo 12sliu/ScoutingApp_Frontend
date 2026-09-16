@@ -5,14 +5,13 @@ import com.example.scoutingapp.data.MatchContextData
 import com.example.scoutingapp.data.ObjectiveCollectionData
 import com.example.scoutingapp.data.matchTestData
 import com.example.scoutingapp.data.objectiveTestData
-import com.example.scoutingapp.export.NormalQRCompressor
-import com.example.scoutingapp.export.QrSchema
+import com.example.scoutingapp.export.GenericQRCompressor
 import com.example.scoutingapp.export.QrSchemaLoader
 import junit.framework.TestCase.assertEquals
 import org.junit.Test
 
 /**
- * Example local unit test, which will execute on the development machine (host).
+ * Local unit test to test the Compressor with a fake CollectionResult, which will execute on the development machine (host).
  *
  * See [testing documentation](http://d.android.com/tools/testing).
  */
@@ -39,7 +38,7 @@ class NormalObjectiveQRUnitTest {
                 objectiveTestData.isIncapacitated
             )
         )
-        val compressor = NormalQRCompressor(QrSchemaLoader.load())
+        val compressor = GenericQRCompressor(QrSchemaLoader.load())
         assertEquals(
                 "A${schemaVersion}"
                 + "B${matchTestData.teamNumber}"
