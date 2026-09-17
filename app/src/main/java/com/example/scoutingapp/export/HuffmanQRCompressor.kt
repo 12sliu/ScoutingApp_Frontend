@@ -49,21 +49,24 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
         return ans
     }
 
-    // Function to generate Huffman codes
-    fun codeGen(root : Node?, codeLength : StringBuilder, codeMap : MutableMap<Int, List<Char>>) {
-        if (root == null) return;
+    /**
+     *  Function to generate Huffman codes
+     *
+     *  @param root: The root node of the Huffman tree
+     *  @param codeLength: For recursion. Set to 0.
+     *  @param codeMap: Reference to a Map with codeword lengths as keys
+     *  and lists of all characters with that length as values.
+      */
+    fun codeGen(root : Node?, codeLength : Int, codeMap : MutableMap<Int, ArrayList<Char>>) {
+        if (root == null) return
         if (root.left == null && root.right == null) {
-            if (!(codeMap.containsKey(codeLength.length))) {
-                val arr = ArrayList<Char>()
-                arr.add(root.data)
-                codeMap[codeLength.length] = arr
-            }
-            return;
+            if (!(codeMap.containsKey(codeLength))) {
+                codeMap[codeLength] = ArrayList()
+            } else { codeMap[codeLength]!!.add(root.data) }
+            return
         }
-        codeGen(root.left, codeLength.append('0'), codeMap);
-        codeLength.deleteCharAt(codeLength.length - 1);
-        codeGen(root.right, codeLength.append('1'), codeMap);
-        codeLength.deleteCharAt(codeLength.length - 1);
+        codeGen(root.left, codeLength + 1, codeMap)
+        codeGen(root.right,codeLength + 1, codeMap)
     }
 
     // Main function implementing Huffman coding
@@ -84,8 +87,8 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
         }
         val root : Node  = q.poll();
 
-        val codeMap : MutableMap<Int, List<Char>> = HashMap();
-        codeGen(root, StringBuilder(), codeMap);
+        val codeMap : MutableMap<Int, ArrayList<Char>> = HashMap();
+        codeGen(root, 0, codeMap);
 
         // Generate Canonical Huffman codes
         val canonicalMap : MutableMap<Char, String> = TreeMap();
@@ -164,7 +167,7 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
             freqTable.map{it!!.first!!} as ArrayList<Char>,
             freqTable.map{it!!.second!!} as ArrayList<Int>
         )
-        val huffmanString = encodeStringHuffman(specific_section, canonHC)
+        val huffmanString = encodeStringHuffman(canonHC, specific_section)
 
         return generic_section + schema.sectionSeparator +
         convertCodebookintoString(canonHC, schema) + schema.sectionSeparator +
