@@ -155,10 +155,13 @@ fun ScoutingApp(
                 }
             }
             composable<QrRoute> { backStackEntry ->
+                // gets the route used to send the NavHost to this screen
                 val route = backStackEntry.toRoute<QrRoute>()
                 GenerateQRScreen(
                     qrString = route.qr,
                     nextScreen = {
+                        // pops all routes off the stack - refresh the app
+                        // prevents accumulation of previous states
                         navController.popBackStack(
                             route = ScoutingScreen.HOME.name,
                             inclusive = false
