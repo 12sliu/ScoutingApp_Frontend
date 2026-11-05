@@ -62,7 +62,8 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
         if (root.left == null && root.right == null) {
             if (!(codeMap.containsKey(codeLength))) {
                 codeMap[codeLength] = ArrayList()
-            } else { codeMap[codeLength]!!.add(root.data) }
+            }
+            codeMap[codeLength]!!.add(root.data)
             return
         }
         codeGen(root.left, codeLength + 1, codeMap)
@@ -70,11 +71,14 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
     }
 
     // Main function implementing Huffman coding
-    fun generateCHCCodebook(charArr : ArrayList<Char>, freqArr : ArrayList<Int>) : MutableMap<Char, String> {
+    fun generateCHCCodebook(freqTable : MutableList<Pair<Char?, Int?>?>) : MutableMap<Char, String> {
+
+        val charArr = freqTable.map{it!!.first!!} as ArrayList<Char>
+        val freqArr = freqTable.map{it!!.second!!} as ArrayList<Int>
 
         // Priority queue to store heap tree
         val q : PriorityQueue<Node> = PriorityQueue<Node>();
-        for (i in 1..charArr.size) {
+        for (i in charArr.indices) {
             q.add(Node(charArr[i], freqArr[i]))
         }
         while (q.size > 1) {
@@ -93,16 +97,24 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
         // Generate Canonical Huffman codes
         val canonicalMap : MutableMap<Char, String> = TreeMap();
 
-        var cCode = 0;
+        var cCode = 0
+        var previousLength = 0
+
         for (length in TreeSet(codeMap.keys)) {
-            val chars : List<Char>? = codeMap.get(length)
+            val chars : List<Char>? = codeMap.get(length)?.sorted()
+            cCode = cCode shl (length - previousLength)
             if (chars != null) {
                 for (ch in chars) {
+                    /* "%s" is used to sub in integer.tobinarystring - the number inbetween is an optional
+                     component of the placeholder of the placeholder in stringFormat, which specifies
+                     the minimum length of the string. If it is shorter, it appends empty spaces to the left.
+                     The space is then replaced with 0s to pad it to the correct length.
+                    */
                     canonicalMap[ch] = String.format("%" + length + "s", Integer.toBinaryString(cCode++))
                         .replace(' ', '0');
                 }
             }
-            cCode *= 2;
+            previousLength = length
         }
 
 //        // Print Canonical Huffman codes
@@ -118,22 +130,25 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
     fun convertIntoBase64(string: String) : String{
         for (i in string){
             if (i != '0' && i != '1'){
-                throw IllegalArgumentException()
+                throw IllegalArgumentException(i + " has characters other than 1 and 0")
             }
         }
 
-        // neat trick - turn into integer of arbitary size, then into bytearray, then into base64string
+        // creates a bytearray and manually sets each bit
+        val bytes = ByteArray((string.length + 7) / 8)
+        for (i in string.indices) {
+            if (string[i] == '1') {
+                val byteIndex = i / 8
+                bytes[byteIndex] = (bytes[byteIndex].toInt() or (1 shl (7 - i % 8))).toByte()
+            }
+        }
         // use urlsafe so no sectionSeparator is used
         // default is "/" and "+" as last two characters of the base64 alphabet
-        return Base64.UrlSafe.encode(
-            ByteArray((string.length + 7) / 8).also {
-                BigInteger(string, 2).toByteArray()
-            }
-        )
+        return Base64.UrlSafe.encode(bytes)
     }
 
     /**
-     * Uses a huffman codebook to convert text into Huffman code
+     * Uses a huffman codebook to convert text into Huffman code of 1s and 0s
      */
     fun encodeStringHuffman(canonMap: MutableMap<Char, String>, string: String) : String{
         var ans = ""
@@ -154,20 +169,18 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
         return ans
     }
 
-    override fun compress(
-        result: CollectionResult,
-        compressionType: String
+    override fun compressQR(
+        result: CollectionResult
     ): String {
-        val test_string = normalCompressor.compress(result, compressionType = "H")
-        val generic_section = test_string.split(schema.sectionSeparator)[0]
-        val specific_section = test_string.split(schema.sectionSeparator)[1]
+        val test_string : String = normalCompressor.compressQR(result)
+        val generic_section : String= test_string.split(schema.sectionSeparator)[0]
+        val specific_section : String = test_string.split(schema.sectionSeparator)[1]
 
-        val freqTable = convertToFrequency(specific_section)
-        val canonHC = generateCHCCodebook(
-            freqTable.map{it!!.first!!} as ArrayList<Char>,
-            freqTable.map{it!!.second!!} as ArrayList<Int>
-        )
-        val huffmanString = encodeStringHuffman(canonHC, specific_section)
+        val freqTable : MutableList<Pair<Char?, Int?>?> =
+            convertToFrequency(specific_section)
+        val canonHC : MutableMap<Char, String> =
+            generateCHCCodebook(freqTable)
+        val huffmanString : String = encodeStringHuffman(canonHC, specific_section)
 
         return generic_section + schema.sectionSeparator +
         convertCodebookintoString(canonHC, schema) + schema.sectionSeparator +

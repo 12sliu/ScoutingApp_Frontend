@@ -5,13 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class QrSchema(
-    val version: Int,
     // neat trick for custom names!
     // json can have different name to kotlin
     @SerialName("field_separator")
     val fieldSeparator: String,
-    @SerialName("schema_ver")
-    val schemaVersion: String,
+    @SerialName("schema")
+    val schemaVersion: Integer,
     @SerialName("section_separator")
     val sectionSeparator: String,
     @SerialName("generic_fields")

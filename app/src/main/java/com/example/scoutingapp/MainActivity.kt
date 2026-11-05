@@ -76,7 +76,7 @@ fun ScoutingApp(
         QrSchemaLoader.load()
     }
     val compressor: IQRCompressor = remember(qrSchema) {
-        GenericQRCompressor(qrSchema)
+        GenericQRCompressor(qrSchema, "N")
     }
 
     Scaffold(
@@ -120,13 +120,13 @@ fun ScoutingApp(
                     ObjectiveRoute(
                         viewModel = objectiveViewModel,
                         onNavigateToQr = {
-                            val k = compressor.compress(
+                            val k = compressor.compressQR(
                                 result = CollectionResult.Objective(MatchContextData(), objectiveState)
                             )
                             Log.d("test", k)
                             navController.navigate(
                                 QrRoute(
-                                    compressor.compress(
+                                    compressor.compressQR(
                                         result = CollectionResult.Objective(MatchContextData(), objectiveState)
                                     )
                                 )
@@ -146,7 +146,7 @@ fun ScoutingApp(
                         viewModel = subjectiveViewModel,
                         onNavigateToQr = {
                             navController.navigate(
-                                QrRoute(compressor.compress(
+                                QrRoute(compressor.compressQR(
                                     result = CollectionResult.Subjective(MatchContextData(), subjectiveState)
                                 ))
                             )

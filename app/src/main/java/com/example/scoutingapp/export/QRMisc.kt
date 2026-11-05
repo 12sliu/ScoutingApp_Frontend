@@ -10,9 +10,8 @@ import kotlinx.serialization.json.JsonObject
 
 // For if I need a fake compressor to test QR
 interface IQRCompressor {
-    fun compress(
-        result: CollectionResult,
-        compressionType: String = "N"
+    fun compressQR(
+        result: CollectionResult
     ): String
 }
 
@@ -21,10 +20,12 @@ object QRConstraints {
     const val MAX_COMMENT_LENGTH : Int = 500
 }
 
+/**
+ * Singleton object with no state that just gives you the schema
+ */
 object QrSchemaLoader {
     fun load() : QrSchema {
         val text = requireNotNull(
-            // awful - this is a Java method so you need to get the java class
             // better than using android resources as hard to test
             QrSchemaLoader::class.java
                 .getResourceAsStream("/scout_schema.json")

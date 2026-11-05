@@ -6,11 +6,10 @@ import com.example.scoutingapp.data.CollectionResult
  * Compressor that takes a QrSchema to compress a given CollectionResult into a string
  * NOTE: Do not use "/" or "|" in raw text, schema will break.
  */
-class GenericQRCompressor(val schema: QrSchema) : IQRCompressor {
+class GenericQRCompressor(val schema: QrSchema, val compressionType: String) : IQRCompressor {
 
-    override fun compress(
-        result: CollectionResult,
-        compressionType: String
+    override fun compressQR(
+        result: CollectionResult
     ): String {
         val fieldSeparator : String = schema.fieldSeparator
         val sectionSeparator : String = schema.sectionSeparator
@@ -28,7 +27,7 @@ class GenericQRCompressor(val schema: QrSchema) : IQRCompressor {
 
         when (result) {
             is CollectionResult.Objective -> {
-                val autoHang = if (result.data.autoHang) "1$fieldSeparator" else "0$fieldSeparator" // use 1 character to save space
+                val autoHang = if (result.data.autoHang) "1" else "0" // use 1 character to save space
 
                 qrString += "O$sectionSeparator"
                 qrString += schema.objectiveFields.first{it.name == "shotBalls"}.marker + result.data.shotBalls.toString() + fieldSeparator
@@ -41,7 +40,7 @@ class GenericQRCompressor(val schema: QrSchema) : IQRCompressor {
             }
             is CollectionResult.Subjective -> {
                 val deadBot = if (result.data.deadRobot) 1 else 0
-                val defendedOn = if (result.data.deadRobot) 1 else 0
+                val defendedOn = if (result.data.defendedOn) 1 else 0
 
                 qrString += "S$sectionSeparator"
                 qrString += schema.subjectiveFields.first{it.name == "fieldAwareness"}.marker + result.data.fieldAwareness + fieldSeparator
