@@ -6,88 +6,94 @@ import com.example.scoutingapp.data.ObjectiveCollectionData
 import com.example.scoutingapp.data.SubjectiveCollectionData
 import com.example.scoutingapp.data.blankSubjectiveData
 import com.example.scoutingapp.data.blankSubjectiveHuffmanResult
-import com.example.scoutingapp.data.blankSubjectiveNormalResult
 import com.example.scoutingapp.data.errorSubjectiveData
-import com.example.scoutingapp.data.errorSubjectiveHuffmanResult
-import com.example.scoutingapp.data.errorSubjectiveNormalResult
 import com.example.scoutingapp.data.matchTestData
 import com.example.scoutingapp.data.maxObjectiveData
 import com.example.scoutingapp.data.maxObjectiveHuffmanResult
-import com.example.scoutingapp.data.maxObjectiveNormalResult
 import com.example.scoutingapp.data.testObjectiveData
 import com.example.scoutingapp.data.testObjectiveHuffmanResult
-import com.example.scoutingapp.data.testObjectiveNormalResult
 import com.example.scoutingapp.data.testSubjectiveData
 import com.example.scoutingapp.data.testSubjectiveHuffmanResult
-import com.example.scoutingapp.data.testSubjectiveNormalResult
 import com.example.scoutingapp.export.GenericQRCompressor
 import com.example.scoutingapp.export.HuffmanQRCompressor
 import com.example.scoutingapp.export.QrSchemaLoader
-import junit.framework.TestCase.assertEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 /**
- * Local unit test to test the Huffman Compressor with a fake CollectionResult,
- * which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
+ * Local unit tests for the Huffman compressor using fake CollectionResults.
  */
 class QRHuffmanCompressorUnitTest {
 
-    val schemaVersion = 4;
-    val n_compressor = GenericQRCompressor(QrSchemaLoader.load(), "H")
-    val compressor : HuffmanQRCompressor = HuffmanQRCompressor(n_compressor, QrSchemaLoader.load())
-
     private fun testSubjectiveQR(
         matchTestData: MatchContextData,
-        subjectiveTestData: SubjectiveCollectionData,
-        expected: String
-    ) {
-        val actual = compressor.compressQR(
+        subjectiveTestData: SubjectiveCollectionData
+    ): String {
+        val schema = QrSchemaLoader.load()
+        val normalCompressor = GenericQRCompressor(schema, "H")
+        val compressor = HuffmanQRCompressor(normalCompressor, schema)
+
+        return compressor.compressQR(
             result = CollectionResult.Subjective(
                 matchTestData,
                 subjectiveTestData
             )
         )
-        assertEquals(expected, actual)
     }
 
     private fun testObjectiveQR(
         matchTestData: MatchContextData,
-        objectiveTestData: ObjectiveCollectionData,
-        expected: String
-    ) {
-        val actual = compressor.compressQR(
+        objectiveTestData: ObjectiveCollectionData
+    ): String {
+        val schema = QrSchemaLoader.load()
+        val normalCompressor = GenericQRCompressor(schema, "H")
+        val compressor = HuffmanQRCompressor(normalCompressor, schema)
+
+        return compressor.compressQR(
             result = CollectionResult.Objective(
                 matchTestData,
                 objectiveTestData
             )
         )
-        assertEquals(expected, actual)
     }
 
     @Test
     fun testSubjective() {
-        testSubjectiveQR(matchTestData, testSubjectiveData, testSubjectiveHuffmanResult)
+        assertEquals(
+            testSubjectiveHuffmanResult,
+            testSubjectiveQR(matchTestData, testSubjectiveData)
+        )
     }
 
     @Test
     fun errorSubjective() {
-        testSubjectiveQR(matchTestData, errorSubjectiveData, errorSubjectiveHuffmanResult)
+        assertThrows(IllegalArgumentException::class.java) {
+            testSubjectiveQR(matchTestData, errorSubjectiveData)
+        }
     }
 
     @Test
     fun blankSubjective() {
-        testSubjectiveQR(matchTestData, blankSubjectiveData, blankSubjectiveHuffmanResult)
+        assertEquals(
+            blankSubjectiveHuffmanResult,
+            testSubjectiveQR(matchTestData, blankSubjectiveData)
+        )
     }
 
     @Test
     fun testObjective() {
-        testObjectiveQR(matchTestData, testObjectiveData, testObjectiveHuffmanResult)
+        assertEquals(
+            testObjectiveHuffmanResult,
+            testObjectiveQR(matchTestData, testObjectiveData)
+        )
     }
 
     @Test
     fun maxObjective() {
-        testObjectiveQR(matchTestData, maxObjectiveData, maxObjectiveHuffmanResult)
+        assertEquals(
+            maxObjectiveHuffmanResult,
+            testObjectiveQR(matchTestData, maxObjectiveData)
+        )
     }
 }

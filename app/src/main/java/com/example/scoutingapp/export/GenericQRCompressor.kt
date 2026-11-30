@@ -8,9 +8,106 @@ import com.example.scoutingapp.data.CollectionResult
  */
 class GenericQRCompressor(val schema: QrSchema, val compressionType: String) : IQRCompressor {
 
+    // guess who found the require() function?
+    private fun validateText(
+        name: String,
+        value: String,
+        maxLength: Int? = null
+    ) {
+        require(!(value.contains(schema.fieldSeparator))) {
+            "$name must not contain '${schema.fieldSeparator}'."
+        }
+        require(!(value.contains(schema.sectionSeparator))) {
+            "$name must not contain '${schema.sectionSeparator}'."
+        }
+
+        if (maxLength != null) {
+            require(value.length <= maxLength) {
+                "$name must contain at most $maxLength characters."
+            }
+        }
+    }
+
+    private fun validate(result: CollectionResult) {
+        require(schema.fieldSeparator.isNotEmpty()) {
+            "Field separator was not empty."
+        }
+        require(schema.sectionSeparator.isNotEmpty()) {
+            "Section separator was not empty."
+        }
+
+
+        require(result.context.teamNumber > 0) {
+            "Team number was not positive."
+        }
+        require(result.context.matchNumber > 0) {
+            "Match number was not positive."
+        }
+        require(result.context.scoutName.isNotBlank()) {
+            "Scout name was not blank."
+        }
+
+        validateText("Scout name", result.context.scoutName)
+
+        require(compressionType.isNotBlank()) {
+            "Compression type was not blank."
+        }
+        validateText("Compression type", compressionType)
+
+        when (result) {
+            is CollectionResult.Objective -> {
+                val data = result.data
+
+                require(data.shotBalls >= 0) {
+                    "Shot balls was not negative."
+                }
+                require(data.passedBalls >= 0) {
+                    "Passed balls was not negative."
+                }
+                require(data.minorPens >= 0) {
+                    "Minor penalties was not negative."
+                }
+                require(data.majorPens >= 0) {
+                    "Major penalties was not negative."
+                }
+                require(data.endHang in 0..2) {
+                    "End hang was not between 0 and 2."
+                }
+                require(
+                    data.incapacitatedTime.isFinite() &&
+                            data.incapacitatedTime >= 0f
+                ) {
+                    "Incapacitated time was not finite and non-negative."
+                }
+            }
+
+            is CollectionResult.Subjective -> {
+                val data = result.data
+
+                require(data.agility in 0..5) {
+                    "Agility was not between 0 and 5."
+                }
+                require(data.fieldAwareness in 0..5) {
+                    "Field awareness was not between 0 and 5."
+                }
+                require(data.defense in 0..5) {
+                    "Defense was not between 0 and 5."
+                }
+                require(data.reliability in 0..5) {
+                    "Reliability was not between 0 and 5."
+                }
+
+                validateText("Team notes", data.teamNotes, maxLength = 400)
+                validateText("Match notes", data.matchNotes, maxLength = 400)
+            }
+        }
+    }
+
     override fun compressQR(
         result: CollectionResult
     ): String {
+        validate(result)
+
         val fieldSeparator : String = schema.fieldSeparator
         val sectionSeparator : String = schema.sectionSeparator
         var qrString = ""

@@ -19,29 +19,30 @@ class ObjectiveViewModel : ViewModel(){
 
     private val undoStack : Stack<EditAction> = Stack<EditAction>()
     private val redoStack : Stack<EditAction> = Stack<EditAction>()
+    private val previousHangStack : Stack<Int> = Stack<Int>()
 
     private val _uiState = MutableStateFlow(ObjectiveCollectionData())
     val uiState: StateFlow<ObjectiveCollectionData> = _uiState.asStateFlow()
 
-    fun onShoot(amount: Int) {
+    private fun onShoot(amount: Int) {
         _uiState.update { currentState ->
             currentState.copy(shotBalls = uiState.value.shotBalls + amount)
         }
     }
 
-    fun onPass(amount: Int) {
+    private fun onPass(amount: Int) {
         _uiState.update { currentState ->
             currentState.copy(passedBalls = uiState.value.passedBalls + amount)
         }
     }
 
-    fun onHang(amount: Int) {
+    private fun onHang(amount: Int) {
         _uiState.update { currentState ->
             currentState.copy(endHang = amount)
         }
     }
 
-    fun onIncapacitated(elapsed : Float){
+    private fun onIncapacitated(elapsed : Float){
         val isIncap = uiState.value.isIncapacitated
         val incapTime = uiState.value.incapacitatedTime
         _uiState.update { currentState ->
@@ -53,13 +54,13 @@ class ObjectiveViewModel : ViewModel(){
         }
     }
 
-    fun onAutohang(){
+    private fun onAutohang(){
         _uiState.update { currentState ->
             currentState.copy(autoHang = !uiState.value.autoHang)
         }
     }
 
-    fun onPenalty(minorPen : Int, majorPen : Int){
+    private fun onPenalty(minorPen : Int, majorPen : Int){
         _uiState.update { currentState ->
             currentState.copy(
                 minorPens = uiState.value.minorPens + minorPen,
@@ -76,11 +77,11 @@ class ObjectiveViewModel : ViewModel(){
                 else {}
             }
             is EditAction.onHang -> {
-                if (undo) {onHang(-action.level)}
+                if (undo) {onHang(action.level)}
                 else {onHang(action.level)}
             }
             is EditAction.onIncapacitated -> {
-                if (undo) {onIncapacitated(-action.time)}
+                if (undo) {onIncapacitated(action.time)}
                 else {onIncapacitated(action.time)}
             }
             is EditAction.onPass -> {

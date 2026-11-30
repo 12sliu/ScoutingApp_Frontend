@@ -20,6 +20,7 @@ import com.example.scoutingapp.data.testSubjectiveNormalResult
 import com.example.scoutingapp.export.GenericQRCompressor
 import com.example.scoutingapp.export.QrSchemaLoader
 import junit.framework.TestCase.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 /**
@@ -59,31 +60,26 @@ class QRNormalCompressorUnitTest {
 
     @Test
     fun errorSubjective(){
-//        assert(testSubjectiveQR(matchTestData, errorSubjectiveData, errorSubjectiveNormalResult))
-        assertEquals( errorSubjectiveNormalResult, testSubjectiveQR(matchTestData, errorSubjectiveData))
+        assertThrows(IllegalArgumentException::class.java) {testSubjectiveQR(matchTestData, errorSubjectiveData)}
     }
 
     @Test
     fun blankSubjective(){
-//        assert(testSubjectiveQR(matchTestData, blankSubjectiveData, blankSubjectiveNormalResult))
         assertEquals( blankSubjectiveNormalResult, testSubjectiveQR(matchTestData, blankSubjectiveData))
     }
 
     @Test
     fun testObjective(){
-//        assert(testObjectiveQR(matchTestData, testObjectiveData, testObjectiveNormalResult))
         assertEquals( testObjectiveNormalResult, testObjectiveQR(matchTestData, testObjectiveData))
     }
 
     @Test
     fun maxObjective(){
-//        assert(testObjectiveQR(matchTestData, maxObjectiveData, maxObjectiveNormalResult))
         assertEquals( maxObjectiveNormalResult, testObjectiveQR(matchTestData, maxObjectiveData))
     }
 
     @Test
     fun maxSubjective(){
-//        assert(testSubjectiveQR(matchTestData, maxSubjectiveData, maxSubjectiveDatativeString))
         assertEquals( maxSubjectiveNormalResult, testSubjectiveQR(matchTestData, maxSubjectiveData))
     }
 }

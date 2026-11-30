@@ -164,7 +164,7 @@ class HuffmanQRCompressor(val normalCompressor : GenericQRCompressor, val schema
     fun convertCodebookintoString(canonMap : MutableMap<Char, String>, schema: QrSchema) : String{
         var ans = ""
         for (key in canonMap.keys) {
-            ans += key + canonMap[key]!!.length + schema.fieldSeparator
+            ans += key + canonMap[key]!!.length.toString() + schema.fieldSeparator
         }
         return ans
     }

@@ -53,6 +53,8 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.scoutingapp.ui.objective.ObjectiveViewModel.*
+import com.example.scoutingapp.ui.objective.ObjectiveViewModel.EditAction.*
 
 /**
  *
@@ -65,23 +67,23 @@ fun ObjectiveScoutScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val Shooting : List<Pair<String, () -> Unit>> = listOf(
-        Pair(stringResource(R.string.shoot_x1), {viewModel.onShoot(1)}),
-        Pair(stringResource(R.string.shoot_x3), {viewModel.onShoot(3)}),
-        Pair(stringResource(R.string.shoot_x9), {viewModel.onShoot(9)})
+    val Shooting: List<Pair<String, () -> Unit>> = listOf(
+        stringResource(R.string.shoot_x1) to { viewModel.run(onShoot(1)) },
+        stringResource(R.string.shoot_x3) to { viewModel.run(onShoot(3)) },
+        stringResource(R.string.shoot_x9) to { viewModel.run(onShoot(9)) }
     )
 
-    val Passing : List<Pair<String, () -> Unit>> = listOf(
-        Pair(stringResource(R.string.pass_x1), {viewModel.onPass(1)}),
-        Pair(stringResource(R.string.pass_x3), {viewModel.onPass(3)}),
-        Pair(stringResource(R.string.pass_x9), {viewModel.onPass(9)})
+    val Passing: List<Pair<String, () -> Unit>> = listOf(
+        stringResource(R.string.pass_x1) to { viewModel.run(onPass(1)) },
+        stringResource(R.string.pass_x3) to { viewModel.run(onPass(3)) },
+        stringResource(R.string.pass_x9) to { viewModel.run(onPass(9)) }
     )
 
-    val Hanging : List<Pair<String, () -> Unit>> = listOf(
-        Pair(stringResource(R.string.hang_l1), {viewModel.onHang(1)}),
-        Pair(stringResource(R.string.hang_l2), {viewModel.onHang(2)}),
-        Pair(stringResource(R.string.hang_l3), {viewModel.onHang(3)}),
-        Pair(stringResource(R.string.no_hang), {viewModel.onHang(0)})
+    val Hanging: List<Pair<String, () -> Unit>> = listOf(
+        stringResource(R.string.hang_l1) to { viewModel.run(onHang(1)) },
+        stringResource(R.string.hang_l2) to { viewModel.run(onHang(2)) },
+        stringResource(R.string.hang_l3) to { viewModel.run(onHang(3)) },
+        stringResource(R.string.no_hang) to { viewModel.run(onHang(0)) }
     )
 
     Column (
@@ -157,7 +159,7 @@ fun ObjectiveScoutScreen(
                 width = 50.dp,
                 height = 70.dp,
                 color = if (state.autoHang) Green else Red,
-                onClick = {viewModel.onAutohang()},
+                onClick = { viewModel.run(onAutohang) },
                 labelText = stringResource(R.string.autohang),
                 modifier = Modifier.absoluteOffset(0.dp, loopOffset)
             )
@@ -169,7 +171,7 @@ fun ObjectiveScoutScreen(
             ScoutButton(
                 height = 70.dp,
                 color = Magenta,
-                onClick = {},
+                onClick = { viewModel.undo() },
                 labelText = stringResource(R.string.undo),
                 modifier = Modifier.weight(0.5f)
             )
@@ -177,7 +179,7 @@ fun ObjectiveScoutScreen(
             ScoutButton(
                 height = 70.dp,
                 color = Yellow,
-                onClick = {},
+                onClick = { viewModel.redo() },
                 labelText = stringResource(R.string.redo),
                 modifier = Modifier.weight(0.5f)
             )
@@ -194,9 +196,7 @@ fun ObjectiveScoutScreen(
                     ScoutButton(
                         height = 70.dp,
                         color = if (state.isIncapacitated) Red else Black,
-                        onClick = {
-                            viewModel.onIncapacitated(elapsed)
-                        },
+                        onClick = { viewModel.run(onIncapacitated(elapsed)) },
                         labelText = "Incapacitated \n $formattedTime",
                         modifier = Modifier.weight(0.3f)
                     )
@@ -207,7 +207,7 @@ fun ObjectiveScoutScreen(
             ScoutButton(
                 height = 70.dp,
                 color = LightOrange,
-                onClick = {viewModel.onPenalty(1, 0)},
+                onClick = { viewModel.run(onPenalty(1, 0)) },
                 labelText = stringResource(R.string.minor_pen),
                 modifier = Modifier.weight(0.3f)
             )
@@ -215,7 +215,7 @@ fun ObjectiveScoutScreen(
             ScoutButton(
                 height = 70.dp,
                 color = DarkOrange,
-                onClick = {viewModel.onPenalty(0, 1)},
+                onClick = { viewModel.run(onPenalty(0, 1)) },
                 labelText = stringResource(R.string.major_pen),
                 modifier = Modifier.weight(0.3f)
             )
